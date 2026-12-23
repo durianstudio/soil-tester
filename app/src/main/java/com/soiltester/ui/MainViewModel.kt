@@ -448,6 +448,43 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         return id
     }
 
+    /**
+     * Saves changes to a plot. A new name is copied onto its readings, which carry it into reports,
+     * the CSV and the account. A new crop applies to how the plot is scored from now on; each saved
+     * reading keeps the crop it was judged against.
+     */
+    suspend fun updatePlot(old: Plot, edited: Plot) {
+        val plot = edited.copy(id = old.id, name = edited.name.trim(), createdAt = old.createdAt, retestDueAt = old.retestDueAt)
+        plotDao.update(plot)
+        if (plot.name != old.name) {
+            db.relabelPlot(plot.id, plot.name)
+            queuePlotChange(com.soiltester.data.PlotChange(old.name, plot.name))
+        }
+        // The reminder's notification names the plot.
+        plot.retestDueAt?.let { RetestReminders.schedule(getApplication(), plot, it) }
+        _snackbar.emit(L10n.s(R.string.snack_plot_saved, plot.name))
+    }
+
+    /** Deletes a plot with its readings, reminder and inbox messages, here and (when signed in) on the account. */
+    suspend fun deletePlot(plot: Plot) {
+        RetestReminders.cancel(getApplication(), plot.id)
+        db.deleteForPlot(plot.id)
+        notificationDao.deleteForPlot(plot.id)
+        plotDao.delete(plot)
+        if (preferences.selectedPlotId.value == plot.id) preferences.setSelectedPlotId(null)
+        queuePlotChange(com.soiltester.data.PlotChange(plot.name, null))
+        _snackbar.emit(L10n.s(R.string.snack_plot_deleted, plot.name))
+    }
+
+    suspend fun countReadings(plot: Plot): Int = db.countForPlot(plot.id)
+
+    /** Only an account needs to hear about it; sends it now when there's a signal. */
+    private fun queuePlotChange(change: com.soiltester.data.PlotChange) {
+        if (preferences.authToken.value == null) return
+        preferences.pendingPlotChanges = preferences.pendingPlotChanges + change
+        if (online.value) syncNow(userAsked = false)
+    }
+
     fun skipPlotSetup() = preferences.setSkippedPlotSetup(true)
 
     fun setRetestReminder(plot: Plot, days: Int) {

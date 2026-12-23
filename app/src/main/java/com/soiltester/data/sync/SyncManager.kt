@@ -48,6 +48,11 @@ class SyncManager(
     /** [afterOffline]: the sync was triggered by the signal coming back, so say so in the inbox. */
     suspend fun sync(afterOffline: Boolean = false): Outcome = lock.withLock {
         val token = prefs.authToken.value ?: return Outcome.NotSignedIn
+        when (val r = sendPlotChanges(token)) {
+            is ApiClient.Result.Ok -> Unit
+            is ApiClient.Result.Rejected -> return rejected(r)
+            is ApiClient.Result.Unreachable -> return Outcome.Offline(r.cause)
+        }
         val pending = readings.getUnsynced()
         var done = 0
         for (batch in pending.chunked(200)) {
@@ -80,15 +85,41 @@ class SyncManager(
     }
 
     /**
-     * Fetches readings uploaded since the last download, page by page, and saves the ones this phone
-     * doesn't have. Plots are recreated from the readings' plot names and crops when missing.
-     * Returns how many readings were added.
+     * Sends plot renames and deletions made on this phone, oldest first, so a restore doesn't bring
+     * back an old name or a deleted plot. Changes the server can't take yet stay queued.
+     */
+    private suspend fun sendPlotChanges(token: String): ApiClient.Result<Unit> {
+        var queue = prefs.pendingPlotChanges
+        while (queue.isNotEmpty()) {
+            val c = queue.first()
+            val r = if (c.renameTo != null) ApiClient.renamePlot(token, c.name, c.renameTo) else ApiClient.deletePlot(token, c.name)
+            when (r) {
+                is ApiClient.Result.Ok -> {
+                    queue = queue.drop(1)
+                    prefs.pendingPlotChanges = queue
+                }
+                // Keep the rest for next time; readings still upload in the meantime.
+                is ApiClient.Result.Rejected -> return if (r.status == 401) r else ApiClient.Result.Ok(Unit)
+                is ApiClient.Result.Unreachable -> return r
+            }
+        }
+        return ApiClient.Result.Ok(Unit)
+    }
+
+    /**
+     * Fetches readings uploaded or changed since the last download, page by page, and saves the ones
+     * this phone doesn't have. Plots are recreated from the readings' plot names and crops when missing.
+     * A reading the phone already has but under another plot name was moved on another phone
+     * (a renamed plot), so it moves here too. Returns how many readings were added.
      */
     private suspend fun download(token: String): ApiClient.Result<Int> {
         val since = prefs.lastDownloadAt
-        // Readings already here (including this phone's own uploads, which come back too).
-        val have = readings.getAll().mapTo(HashSet()) { key(it.timestamp, it.label) }
-        val byName = plots.getAll().associateByTo(HashMap()) { it.name }
+        // Readings already here (including this phone's own uploads, which come back too), by their values:
+        // the plot name can change, so it isn't part of a reading's identity.
+        val have = readings.getAll().associateByTo(HashMap()) { key(it) }
+        val byName = plots.getAll().associateByTo(HashMap()) { it.name.lowercase() }
+        val byId = byName.values.associateByTo(HashMap()) { it.id }
+        val created = HashMap<String, Plot>() // made by this download; they take the newest reading's crop
         var offset = 0
         var serverTime: Long? = null
         var added = 0
@@ -99,38 +130,86 @@ class SyncManager(
                 is ApiClient.Result.Unreachable -> return r
             }
             if (serverTime == null) serverTime = page.serverTime
-            val fresh = page.readings.filter { have.add(key(it.timestamp, it.label)) }
-            val rows = fresh.map { remote ->
-                val plot = remote.label?.let { name ->
-                    byName[name] ?: Plot(
-                        name = name,
-                        crop = Crop.fromId(remote.crop).id,
-                        latitude = remote.latitude,
-                        longitude = remote.longitude,
-                        createdAt = remote.timestamp
-                    ).let { p -> p.copy(id = plots.insert(p)) }.also { byName[name] = it }
-                }
-                SoilReading(
+            val rows = ArrayList<SoilReading>()
+            for (remote in page.readings) {
+                var incoming = SoilReading(
                     timestamp = remote.timestamp,
                     moisture = remote.moisture, temperature = remote.temperature, ec = remote.ec, ph = remote.ph,
                     nitrogen = remote.nitrogen, phosphorus = remote.phosphorus, potassium = remote.potassium,
                     latitude = remote.latitude, longitude = remote.longitude,
                     label = remote.label, deviceName = remote.deviceName,
-                    crop = remote.crop ?: plot?.crop,
-                    plotId = plot?.id,
+                    crop = remote.crop,
                     synced = true // it came from the account, so there's nothing to upload
                 )
+                val local = have[key(incoming)]
+                if (local == null) {
+                    val plot = remote.label?.let { plotNamed(it, remote, byName, byId, created) }
+                    incoming = incoming.copy(plotId = plot?.id, crop = remote.crop ?: plot?.crop)
+                    rows += incoming
+                    have[key(incoming)] = incoming
+                    continue
+                }
+                // Already here. Under another name, it was moved on another phone (a renamed plot).
+                // A first download (new phone, new sign-in) keeps this phone's names: the server's may be stale.
+                val name = remote.label ?: continue
+                if (since == 0L) continue
+                val current = local.plotId?.let { byId[it] }
+                if (current?.name == name) continue
+                val target = byName[name.lowercase()]
+                if (current != null && (target == null || target.id == current.id)) {
+                    // The plot itself was renamed: keep its crop, size and reminder.
+                    val renamed = current.copy(name = name)
+                    plots.update(renamed)
+                    readings.relabelPlot(current.id, name)
+                    byName.remove(current.name.lowercase()); byName[name.lowercase()] = renamed; byId[current.id] = renamed
+                    if (created.remove(current.name.lowercase()) != null) created[name.lowercase()] = renamed
+                } else {
+                    val to = target ?: plotNamed(name, remote, byName, byId, created)
+                    readings.moveToPlot(listOf(local.id), to.id, to.name)
+                    have[key(local)] = local.copy(plotId = to.id, label = to.name)
+                }
             }
             if (rows.isNotEmpty()) readings.insertAll(rows)
             added += rows.size
             if (page.readings.size < PAGE) break
             offset += page.readings.size
         }
+        created.values.forEach { plots.update(it) }
         serverTime?.let { prefs.lastDownloadAt = it }
         return ApiClient.Result.Ok(added)
     }
 
-    private fun key(timestamp: Long, label: String?) = "$timestamp|${label.orEmpty()}"
+    /** The plot called [name], made from [remote] if this phone has none. */
+    private suspend fun plotNamed(
+        name: String, remote: ApiClient.RemoteReading,
+        byName: HashMap<String, Plot>, byId: HashMap<Long, Plot>, created: HashMap<String, Plot>
+    ): Plot {
+        val k = name.lowercase()
+        created[k]?.let { p ->
+            // Readings come oldest first, so the last one seen sets the crop and place.
+            val newer = p.copy(
+                crop = remote.crop?.let { Crop.fromId(it).id } ?: p.crop,
+                latitude = remote.latitude ?: p.latitude, longitude = remote.longitude ?: p.longitude
+            )
+            created[k] = newer; byName[k] = newer; byId[p.id] = newer
+            return newer
+        }
+        byName[k]?.let { return it }
+        val p = Plot(
+            name = name,
+            crop = Crop.fromId(remote.crop).id,
+            latitude = remote.latitude,
+            longitude = remote.longitude,
+            createdAt = remote.timestamp
+        )
+        val saved = p.copy(id = plots.insert(p))
+        byName[k] = saved; byId[saved.id] = saved; created[k] = saved
+        return saved
+    }
+
+    /** A reading's identity: when it was taken and what it measured. */
+    private fun key(r: SoilReading) =
+        "${r.timestamp}|${r.moisture}|${r.temperature}|${r.ec}|${r.ph}|${r.nitrogen}|${r.phosphorus}|${r.potassium}"
 
     private suspend fun finish(synced: List<SoilReading>, restored: Int, afterOffline: Boolean): Outcome {
         prefs.lastSyncAt = System.currentTimeMillis()

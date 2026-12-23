@@ -801,4 +801,23 @@
     <string name="pdf_disclaimer">Readings come from a handheld soil probe and are a guide, not a laboratory analysis.</string>
     <string name="pdf_footer">Made with Linang · %1$s</string>
     <string name="pdf_page">Page %1$d of %2$d</string>
+
+    <!-- Edit and delete a plot -->
+    <string name="edit_plot">Edit plot</string>
+    <string name="save_changes">Save changes</string>
+    <string name="delete_plot">Delete plot</string>
+    <string name="delete_plot_title">Delete %1$s?</string>
+    <plurals name="delete_plot_body">
+        <item quantity="one">This deletes the plot and its 1 reading from this phone. It can’t be undone.</item>
+        <item quantity="other">This deletes the plot and its %1$d readings from this phone. It can’t be undone.</item>
+    </plurals>
+    <plurals name="delete_plot_body_account">
+        <item quantity="one">This deletes the plot and its 1 reading from this phone and your account. It can’t be undone.</item>
+        <item quantity="other">This deletes the plot and its %1$d readings from this phone and your account. It can’t be undone.</item>
+    </plurals>
+    <string name="delete_plot_body_empty">This plot has no readings yet. It can’t be undone.</string>
+    <string name="plot_name_taken">You already have a plot called %1$s.</string>
+    <string name="saved_location">Saved location</string>
+    <string name="snack_plot_saved">Saved %1$s</string>
+    <string name="snack_plot_deleted">Deleted %1$s</string>
 </resources>

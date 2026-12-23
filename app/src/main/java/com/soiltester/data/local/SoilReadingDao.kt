@@ -52,4 +52,17 @@ interface SoilReadingDao {
 
     @Query("DELETE FROM soil_readings")
     suspend fun deleteAll()
+
+    /** Readings keep their plot's name in [SoilReading.label] (reports, CSV, sync), so a rename updates them too. */
+    @Query("UPDATE soil_readings SET label = :name WHERE plotId = :plotId")
+    suspend fun relabelPlot(plotId: Long, name: String)
+
+    @Query("UPDATE soil_readings SET label = :name, plotId = :plotId WHERE id IN (:ids)")
+    suspend fun moveToPlot(ids: List<Long>, plotId: Long, name: String)
+
+    @Query("DELETE FROM soil_readings WHERE plotId = :plotId")
+    suspend fun deleteForPlot(plotId: Long)
+
+    @Query("SELECT COUNT(*) FROM soil_readings WHERE plotId = :plotId")
+    suspend fun countForPlot(plotId: Long): Int
 }

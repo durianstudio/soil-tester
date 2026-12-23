@@ -200,6 +200,7 @@ class MainActivity : ComponentActivity() {
                 // Add a plot (9b): null = closed, otherwise whether it's the first-run variant.
                 var addPlotFirstRun by remember { mutableStateOf<Boolean?>(null) }
                 var openPlotId by remember { mutableStateOf<Long?>(null) }
+                var editPlotId by remember { mutableStateOf<Long?>(null) }
                 // Calibrate pH / conductivity (12): the sensor being calibrated, or null when closed.
                 var calibrating by remember { mutableStateOf<Sensor?>(null) }
                 // Opened from Settings: Notifications (15) and the sync list (14).
@@ -328,7 +329,7 @@ class MainActivity : ComponentActivity() {
                         // The live reading is full-screen; Results keeps the tab bar like the design.
                         val readingFullScreen = selectedTab == Tab.Measure &&
                             session != null && session?.showingResults != true
-                        if (!showGuide && !readingFullScreen && addPlotFirstRun == null && calibrating == null) {
+                        if (!showGuide && !readingFullScreen && addPlotFirstRun == null && editPlotId == null && calibrating == null) {
                             Column {
                                 HorizontalDivider(color = Linang.colors.hairline)
                                 NavigationBar(containerColor = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
@@ -416,6 +417,31 @@ class MainActivity : ComponentActivity() {
                                 onClear = { viewModel.clearCalibration(calSensor) },
                                 onClose = { calibrating = null }
                             )
+                        } else if (editPlotId != null && plotSummaries.any { it.plot.id == editPlotId }) {
+                            val summary = plotSummaries.first { it.plot.id == editPlotId }
+                            AddPlotScreen(
+                                firstRun = false,
+                                location = uiState.lastLocation,
+                                onRefreshLocation = { viewModel.updateLocation() },
+                                onClose = { editPlotId = null },
+                                onSave = { edited ->
+                                    scope.launch {
+                                        viewModel.updatePlot(summary.plot, edited)
+                                        editPlotId = null
+                                    }
+                                },
+                                takenNames = plotsLoaded.filter { it.id != summary.plot.id }.mapTo(HashSet()) { it.name.lowercase() },
+                                editing = summary.plot,
+                                readingCount = summary.readings.size,
+                                signedIn = signedIn,
+                                onDelete = {
+                                    scope.launch {
+                                        viewModel.deletePlot(summary.plot)
+                                        editPlotId = null
+                                        openPlotId = null
+                                    }
+                                }
+                            )
                         } else if (addPlotFirstRun != null) {
                             val firstRun = addPlotFirstRun == true
                             AddPlotScreen(
@@ -423,6 +449,7 @@ class MainActivity : ComponentActivity() {
                                 location = uiState.lastLocation,
                                 onRefreshLocation = { viewModel.updateLocation() },
                                 onClose = { addPlotFirstRun = null },
+                                takenNames = plotsLoaded.mapTo(HashSet()) { it.name.lowercase() },
                                 onSave = { plot ->
                                     scope.launch {
                                         viewModel.addPlot(plot)
@@ -563,6 +590,7 @@ class MainActivity : ComponentActivity() {
                                                             ?.let { startActivity(Intent.createChooser(it, L10n.s(R.string.chooser_share_report))) }
                                                     }
                                                 },
+                                                onEdit = { editPlotId = open.plot.id },
                                                 remindersOn = retestReminders,
                                                 onRemind = { days -> viewModel.setRetestReminder(open.plot, days) },
                                                 onCancelReminder = { viewModel.cancelRetestReminder(open.plot) },

@@ -1,5 +1,6 @@
 package com.soiltester.ui.screens.plots
 
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.soiltester.R
 import android.location.Location
@@ -13,6 +14,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.GpsFixed
 import androidx.compose.material.icons.outlined.GpsNotFixed
 import androidx.compose.material3.*
@@ -34,7 +36,11 @@ import com.soiltester.ui.components.*
 import java.util.Locale
 import kotlin.math.roundToInt
 
-/** Screen 9b · Add a plot. [firstRun] shows "Step 1 of 3" and the connect-probe wording. */
+/**
+ * Screen 9b · Add a plot. [firstRun] shows "Step 1 of 3" and the connect-probe wording.
+ * With [editing] it edits that plot instead, keeps its saved pin unless asked to refresh it,
+ * and offers Delete ([onDelete]; [readingCount] and [signedIn] word the warning).
+ */
 @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun AddPlotScreen(
@@ -42,17 +48,32 @@ fun AddPlotScreen(
     location: Location?,
     onRefreshLocation: () -> Unit,
     onClose: () -> Unit,
-    onSave: (Plot) -> Unit
+    onSave: (Plot) -> Unit,
+    /** Other plots' names, lowercased: two plots can't share one. */
+    takenNames: Set<String> = emptySet(),
+    editing: Plot? = null,
+    readingCount: Int = 0,
+    signedIn: Boolean = false,
+    onDelete: () -> Unit = {}
 ) {
     BackHandler(onBack = onClose)
-    var name by rememberSaveable { mutableStateOf("") }
-    var cropId by rememberSaveable { mutableStateOf(Crop.TOMATOES.id) }
-    var size by rememberSaveable { mutableStateOf("") }
-    var unitId by rememberSaveable { mutableStateOf(SizeUnit.M2.id) }
-    var pinLocation by rememberSaveable { mutableStateOf(true) }
+    var name by rememberSaveable { mutableStateOf(editing?.name ?: "") }
+    var cropId by rememberSaveable { mutableStateOf(editing?.crop ?: Crop.TOMATOES.id) }
+    var size by rememberSaveable { mutableStateOf(editing?.size?.let { java.math.BigDecimal.valueOf(it).stripTrailingZeros().toPlainString() } ?: "") }
+    var unitId by rememberSaveable { mutableStateOf(editing?.sizeUnit ?: SizeUnit.M2.id) }
+    var pinLocation by rememberSaveable { mutableStateOf(editing == null || editing.latitude != null) }
+    // Editing keeps the pin where the plot is, not where the phone is now, until Refresh.
+    var useSaved by rememberSaveable { mutableStateOf(editing?.latitude != null && editing.longitude != null) }
+    var confirmDelete by rememberSaveable { mutableStateOf(false) }
     val crop = Crop.fromId(cropId)
+    val savedLocation = remember(editing) {
+        if (editing?.latitude == null || editing.longitude == null) null
+        else Location("saved").apply { latitude = editing.latitude; longitude = editing.longitude }
+    }
+    val shownLocation = if (useSaved) savedLocation else location
+    val nameTaken = name.trim().lowercase().let { it.isNotEmpty() && it in takenNames }
 
-    LaunchedEffect(Unit) { onRefreshLocation() }
+    LaunchedEffect(Unit) { if (editing == null) onRefreshLocation() }
 
     // Keep the Save bar above the keyboard. The scaffold already pads for the navigation bar,
     // so only the part of the keyboard above it is added here.
@@ -72,7 +93,7 @@ fun AddPlotScreen(
             Box(Modifier.fillMaxWidth()) {
                 CircleIconButton(Icons.Outlined.Close, stringResource(R.string.cd_close), onClose, Modifier.align(Alignment.CenterStart))
                 Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(stringResource(R.string.add_a_plot), fontSize = 19.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(if (editing != null) R.string.edit_plot else R.string.add_a_plot), fontSize = 19.sp, fontWeight = FontWeight.Bold)
                     if (firstRun) Text(stringResource(R.string.step_1_of_3), fontSize = 15.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -83,6 +104,8 @@ fun AddPlotScreen(
                 value = name,
                 onValueChange = { name = it.take(40) },
                 placeholder = { Text(stringResource(R.string.plot_name_hint)) },
+                isError = nameTaken,
+                supportingText = if (nameTaken) {{ Text(stringResource(R.string.plot_name_taken, name.trim())) }} else null,
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
                 modifier = Modifier.fillMaxWidth(),
@@ -156,7 +179,14 @@ fun AddPlotScreen(
             Spacer(Modifier.height(20.dp))
 
             FieldLabel(stringResource(R.string.location))
-            LocationCard(location, pinLocation, onRefreshLocation, onToggle = { pinLocation = !pinLocation })
+            LocationCard(
+                shownLocation, saved = useSaved, pin = pinLocation,
+                onRefresh = { useSaved = false; onRefreshLocation() },
+                onToggle = {
+                    pinLocation = !pinLocation
+                    if (pinLocation && shownLocation == null) onRefreshLocation()
+                }
+            )
             Spacer(Modifier.height(16.dp))
 
             LinangCard {
@@ -174,31 +204,76 @@ fun AddPlotScreen(
                     TargetCell(stringResource(R.string.n_ppm), SensorFormat.range(Sensor.NITROGEN, crop.target(Sensor.NITROGEN)), Modifier.weight(1f))
                 }
             }
+
+            if (editing != null) {
+                Spacer(Modifier.height(20.dp))
+                TextButton(
+                    onClick = { confirmDelete = true },
+                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                    modifier = Modifier.align(Alignment.CenterHorizontally)
+                ) {
+                    Icon(Icons.Outlined.Delete, null, Modifier.size(20.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.delete_plot), fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                }
+            }
         }
 
         Surface(color = MaterialTheme.colorScheme.surface) {
             Column {
                 Hairline()
                 PrimaryButton(
-                    if (firstRun) stringResource(R.string.save_plot_connect) else stringResource(R.string.save_plot),
+                    when {
+                        editing != null -> stringResource(R.string.save_changes)
+                        firstRun -> stringResource(R.string.save_plot_connect)
+                        else -> stringResource(R.string.save_plot)
+                    },
                     onClick = {
+                        val pinned = shownLocation?.takeIf { pinLocation }
                         onSave(
-                            Plot(
+                            (editing ?: Plot(name = "", crop = crop.id)).copy(
                                 name = name.trim(),
                                 crop = crop.id,
                                 size = size.toDoubleOrNull(),
                                 sizeUnit = unitId,
-                                latitude = location?.latitude?.takeIf { pinLocation },
-                                longitude = location?.longitude?.takeIf { pinLocation }
+                                latitude = pinned?.latitude,
+                                longitude = pinned?.longitude
                             )
                         )
                     },
-                    enabled = name.isNotBlank(),
+                    enabled = name.isNotBlank() && !nameTaken,
                     modifier = Modifier.padding(horizontal = ScreenPadding, vertical = 16.dp)
                 )
             }
         }
     }
+    if (confirmDelete && editing != null) {
+        DeletePlotDialog(editing.name, readingCount, signedIn, onConfirm = { confirmDelete = false; onDelete() }, onDismiss = { confirmDelete = false })
+    }
+}
+
+@Composable
+private fun DeletePlotDialog(name: String, readingCount: Int, signedIn: Boolean, onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.delete_plot_title, name)) },
+        text = {
+            Text(
+                when {
+                    readingCount == 0 -> stringResource(R.string.delete_plot_body_empty)
+                    signedIn -> pluralStringResource(R.plurals.delete_plot_body_account, readingCount, readingCount)
+                    else -> pluralStringResource(R.plurals.delete_plot_body, readingCount, readingCount)
+                },
+                fontSize = 16.sp, lineHeight = 22.sp
+            )
+        },
+        confirmButton = {
+            TextButton(onClick = onConfirm, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) {
+                Text(stringResource(R.string.delete), fontWeight = FontWeight.Bold)
+            }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } }
+    )
 }
 
 @Composable
@@ -222,7 +297,7 @@ private fun TargetCell(label: String, value: String, modifier: Modifier) {
 }
 
 @Composable
-private fun LocationCard(location: Location?, pin: Boolean, onRefresh: () -> Unit, onToggle: () -> Unit) {
+private fun LocationCard(location: Location?, saved: Boolean, pin: Boolean, onRefresh: () -> Unit, onToggle: () -> Unit) {
     Surface(
         shape = RoundedCornerShape(20.dp),
         color = MaterialTheme.colorScheme.surface,
@@ -245,14 +320,13 @@ private fun LocationCard(location: Location?, pin: Boolean, onRefresh: () -> Uni
                         Text(stringResource(R.string.turn_on_location), fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     else -> {
-                        Text(stringResource(R.string.using_location), fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                        Text(stringResource(if (saved) R.string.saved_location else R.string.using_location), fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
                         Text(
-                            "%.5f° %s, %.5f° %s · ±%d m".format(
+                            "%.5f° %s, %.5f° %s".format(
                                 Locale.US,
                                 kotlin.math.abs(location.latitude), if (location.latitude >= 0) "N" else "S",
-                                kotlin.math.abs(location.longitude), if (location.longitude >= 0) "E" else "W",
-                                location.accuracy.roundToInt()
-                            ),
+                                kotlin.math.abs(location.longitude), if (location.longitude >= 0) "E" else "W"
+                            ) + (if (location.hasAccuracy()) " · ±%d m".format(Locale.US, location.accuracy.roundToInt()) else ""),
                             fontFamily = ValueFont, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }

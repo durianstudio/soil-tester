@@ -12,6 +12,9 @@ interface PlotDao {
     @Update
     suspend fun update(plot: Plot)
 
+    @Delete
+    suspend fun delete(plot: Plot)
+
     @Query("SELECT * FROM plots ORDER BY name COLLATE NOCASE")
     fun getAllFlow(): Flow<List<Plot>>
 
@@ -21,7 +24,8 @@ interface PlotDao {
     @Query("SELECT * FROM plots WHERE id = :id")
     suspend fun getById(id: Long): Plot?
 
-    @Query("SELECT * FROM plots WHERE name = :name LIMIT 1")
+    /** Names are matched ignoring case, like the plot list's sort, so "North bed" and "north bed" clash. */
+    @Query("SELECT * FROM plots WHERE name = :name COLLATE NOCASE LIMIT 1")
     suspend fun getByName(name: String): Plot?
 
     @Query("UPDATE plots SET retestDueAt = :dueAt WHERE id = :id")

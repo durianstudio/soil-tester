@@ -25,6 +25,9 @@ interface NotificationDao {
     @Query("UPDATE notifications SET read = 1")
     suspend fun markAllRead()
 
+    @Query("DELETE FROM notifications WHERE plotId = :plotId")
+    suspend fun deleteForPlot(plotId: Long)
+
     @Query("DELETE FROM notifications WHERE createdAt < :before")
     suspend fun deleteOlderThan(before: Long)
 }

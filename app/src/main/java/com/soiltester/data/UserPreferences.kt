@@ -116,6 +116,10 @@ class UserPreferences(context: Context) {
 
     /** [persist] false = "Keep me logged in" unticked: signed in until the app is closed. */
     fun setAccount(token: String?, name: String?, email: String?, persist: Boolean = true) {
+        // Plot changes waiting for the server belong to the account they were made under.
+        if (email != null && !email.equals(prefs.getString(KEY_PLOT_CHANGES_EMAIL, null), ignoreCase = true)) {
+            prefs.edit().remove(KEY_PLOT_CHANGES).putString(KEY_PLOT_CHANGES_EMAIL, email).apply()
+        }
         // A new sign-in (or sign-out) starts downloads from scratch, so a new phone gets every reading.
         prefs.edit().putString(KEY_AUTH_TOKEN, token.takeIf { persist }).putString(KEY_ACCOUNT_NAME, name)
             .putString(KEY_ACCOUNT_EMAIL, email).putLong(KEY_LAST_DOWNLOAD, 0L).apply()
@@ -124,12 +128,30 @@ class UserPreferences(context: Context) {
         _accountEmail.value = email
     }
 
-    /** When a sync last succeeded, or 0. */
+    /**
+     * Plot renames and deletions made while signed in that the server hasn't applied yet, oldest first.
+     * The server only knows plots by the name stored on each reading, so these replay by name.
+     */
+    var pendingPlotChanges: List<PlotChange>
+        get() = runCatching {
+            val arr = org.json.JSONArray(prefs.getString(KEY_PLOT_CHANGES, "[]"))
+            (0 until arr.length()).map { i ->
+                val o = arr.getJSONObject(i)
+                PlotChange(o.getString("name"), o.optString("to").ifEmpty { null })
+            }
+        }.getOrDefault(emptyList())
+        set(value) {
+            val arr = org.json.JSONArray()
+            value.forEach { c -> arr.put(org.json.JSONObject().put("name", c.name).apply { c.renameTo?.let { put("to", it) } }) }
+            prefs.edit().putString(KEY_PLOT_CHANGES, arr.toString()).apply()
+        }
+
     /** Server time of the last completed download from the account; 0 = download everything. */
     var lastDownloadAt: Long
         get() = prefs.getLong(KEY_LAST_DOWNLOAD, 0L)
         set(value) = prefs.edit().putLong(KEY_LAST_DOWNLOAD, value).apply()
 
+    /** When a sync last succeeded, or 0. */
     var lastSyncAt: Long
         get() = prefs.getLong(KEY_LAST_SYNC, 0L)
         set(value) = prefs.edit().putLong(KEY_LAST_SYNC, value).apply()
@@ -157,5 +179,10 @@ class UserPreferences(context: Context) {
         private const val KEY_SENSOR_ADDRESS = "sensor_address"
         private const val KEY_DARK_MODE = "dark_mode"
         private const val KEY_ONBOARDING_DONE = "onboarding_done"
+        private const val KEY_PLOT_CHANGES = "pending_plot_changes"
+        private const val KEY_PLOT_CHANGES_EMAIL = "pending_plot_changes_email"
     }
 }
+
+/** A plot renamed to [renameTo], or deleted with its readings when [renameTo] is null. */
+data class PlotChange(val name: String, val renameTo: String?)

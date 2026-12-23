@@ -18,6 +18,7 @@ import androidx.compose.material.icons.automirrored.outlined.TrendingUp
 import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Eco
+import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.IosShare
 import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material.icons.outlined.Thermostat
@@ -47,6 +48,7 @@ fun PlotResultsScreen(
     useFahrenheit: Boolean,
     onBack: () -> Unit,
     onShare: () -> Unit,
+    onEdit: () -> Unit,
     /** Re-test reminders are on in Settings; when off the reminder button is hidden. */
     remindersOn: Boolean,
     onRemind: (days: Int) -> Unit,
@@ -70,8 +72,9 @@ fun PlotResultsScreen(
         Box(Modifier.fillMaxWidth()) {
             CircleIconButton(Icons.AutoMirrored.Outlined.ArrowBack, stringResource(R.string.cd_back), onBack, Modifier.align(Alignment.CenterStart))
             Text(stringResource(R.string.results_title), fontSize = 19.sp, fontWeight = FontWeight.Bold, modifier = Modifier.align(Alignment.Center))
-            if (reading != null) {
-                CircleIconButton(Icons.Outlined.IosShare, stringResource(R.string.cd_share_report), onShare, Modifier.align(Alignment.CenterEnd))
+            Row(Modifier.align(Alignment.CenterEnd), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (reading != null) CircleIconButton(Icons.Outlined.IosShare, stringResource(R.string.cd_share_report), onShare)
+                CircleIconButton(Icons.Outlined.Edit, stringResource(R.string.edit_plot), onEdit)
             }
         }
         Spacer(Modifier.height(24.dp))

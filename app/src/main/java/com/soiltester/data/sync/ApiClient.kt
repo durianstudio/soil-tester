@@ -106,6 +106,22 @@ object ApiClient {
         }
     }
 
+    /** Moves the account's readings from plot [from] to plot [to] (readings know their plot by name). */
+    suspend fun renamePlot(token: String, from: String, to: String): Result<Unit> =
+        when (val r = post("/api/readings/plot/rename", JSONObject().put("from", from).put("to", to), token)) {
+            is Result.Ok -> Result.Ok(Unit)
+            is Result.Rejected -> r
+            is Result.Unreachable -> r
+        }
+
+    /** Deletes the account's readings for plot [name]. */
+    suspend fun deletePlot(token: String, name: String): Result<Unit> =
+        when (val r = post("/api/readings/plot/delete", JSONObject().put("name", name), token)) {
+            is Result.Ok -> Result.Ok(Unit)
+            is Result.Rejected -> r
+            is Result.Unreachable -> r
+        }
+
     /** A reading as stored on the server, for restoring onto this phone. */
     data class RemoteReading(
         val timestamp: Long, val moisture: Float, val temperature: Float, val ec: Int, val ph: Float,

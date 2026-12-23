@@ -801,4 +801,23 @@
     <string name="pdf_disclaimer">Galing sa handheld soil probe ang mga reading at gabay lamang ang mga ito, hindi pagsusuri ng laboratoryo.</string>
     <string name="pdf_footer">Ginawa gamit ang Linang · %1$s</string>
     <string name="pdf_page">Pahina %1$d sa %2$d</string>
+
+    <!-- Edit and delete a plot -->
+    <string name="edit_plot">I-edit ang plot</string>
+    <string name="save_changes">I-save ang pagbabago</string>
+    <string name="delete_plot">Burahin ang plot</string>
+    <string name="delete_plot_title">Burahin ang %1$s?</string>
+    <plurals name="delete_plot_body">
+        <item quantity="one">Buburahin nito ang plot at ang 1 reading nito sa phone na ito. Hindi na ito maibabalik.</item>
+        <item quantity="other">Buburahin nito ang plot at ang %1$d na reading nito sa phone na ito. Hindi na ito maibabalik.</item>
+    </plurals>
+    <plurals name="delete_plot_body_account">
+        <item quantity="one">Buburahin nito ang plot at ang 1 reading nito sa phone na ito at sa iyong account. Hindi na ito maibabalik.</item>
+        <item quantity="other">Buburahin nito ang plot at ang %1$d na reading nito sa phone na ito at sa iyong account. Hindi na ito maibabalik.</item>
+    </plurals>
+    <string name="delete_plot_body_empty">Wala pang reading ang plot na ito. Hindi na ito maibabalik.</string>
+    <string name="plot_name_taken">May plot ka nang %1$s ang pangalan.</string>
+    <string name="saved_location">Naka-save na lokasyon</string>
+    <string name="snack_plot_saved">Na-save ang %1$s</string>
+    <string name="snack_plot_deleted">Nabura ang %1$s</string>
 </resources>
