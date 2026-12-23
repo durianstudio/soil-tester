@@ -240,11 +240,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         if (_syncing.value) return@launch
         _syncing.value = true
         val outcome = try { app.sync.sync(afterOffline) } finally { _syncing.value = false }
-        if (!userAsked) return@launch
+        val restored = (outcome as? com.soiltester.data.sync.SyncManager.Outcome.Synced)?.restored ?: 0
+        // Readings arriving on the phone are worth mentioning even when the sync ran by itself.
+        if (!userAsked) {
+            if (restored > 0) _snackbar.emit(L10n.p(R.plurals.snack_restored_account, restored, restored))
+            return@launch
+        }
         _snackbar.emit(
             when (outcome) {
                 is com.soiltester.data.sync.SyncManager.Outcome.Synced ->
-                    L10n.p(R.plurals.snack_synced, outcome.count)
+                    if (outcome.restored > 0) L10n.p(R.plurals.snack_restored_account, outcome.restored, outcome.restored)
+                    else L10n.p(R.plurals.snack_synced, outcome.count)
                 com.soiltester.data.sync.SyncManager.Outcome.NothingToSync -> L10n.s(R.string.snack_all_synced)
                 com.soiltester.data.sync.SyncManager.Outcome.NotSignedIn -> L10n.s(R.string.snack_sign_in_to_back_up)
                 is com.soiltester.data.sync.SyncManager.Outcome.Offline -> L10n.s(R.string.snack_still_offline)
@@ -254,6 +260,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     init {
+        // On opening the app, pick up anything uploaded from another phone on the same account.
+        if (signedIn.value && online.value) syncNow(userAsked = false)
         // When the signal comes back, back up whatever was saved while offline.
         viewModelScope.launch {
             var wasOnline = online.value

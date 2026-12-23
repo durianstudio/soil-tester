@@ -14,7 +14,7 @@ class SoilTesterApp : Application() {
     val inbox: Inbox by lazy { Inbox(database.notificationDao()) }
     val connectivity: Connectivity by lazy { Connectivity(this) }
     val sync: SyncManager by lazy {
-        SyncManager(this, database.soilReadingDao(), database.notificationDao(), preferences)
+        SyncManager(this, database.soilReadingDao(), database.plotDao(), database.notificationDao(), preferences)
     }
 
     override fun onCreate() {

@@ -116,14 +116,20 @@ class UserPreferences(context: Context) {
 
     /** [persist] false = "Keep me logged in" unticked: signed in until the app is closed. */
     fun setAccount(token: String?, name: String?, email: String?, persist: Boolean = true) {
+        // A new sign-in (or sign-out) starts downloads from scratch, so a new phone gets every reading.
         prefs.edit().putString(KEY_AUTH_TOKEN, token.takeIf { persist }).putString(KEY_ACCOUNT_NAME, name)
-            .putString(KEY_ACCOUNT_EMAIL, email).apply()
+            .putString(KEY_ACCOUNT_EMAIL, email).putLong(KEY_LAST_DOWNLOAD, 0L).apply()
         _authToken.value = token
         _accountName.value = name
         _accountEmail.value = email
     }
 
     /** When a sync last succeeded, or 0. */
+    /** Server time of the last completed download from the account; 0 = download everything. */
+    var lastDownloadAt: Long
+        get() = prefs.getLong(KEY_LAST_DOWNLOAD, 0L)
+        set(value) = prefs.edit().putLong(KEY_LAST_DOWNLOAD, value).apply()
+
     var lastSyncAt: Long
         get() = prefs.getLong(KEY_LAST_SYNC, 0L)
         set(value) = prefs.edit().putLong(KEY_LAST_SYNC, value).apply()
@@ -133,6 +139,7 @@ class UserPreferences(context: Context) {
         private const val KEY_ACCOUNT_NAME = "account_name"
         private const val KEY_ACCOUNT_EMAIL = "account_email"
         private const val KEY_LAST_SYNC = "last_sync_at"
+        private const val KEY_LAST_DOWNLOAD = "last_download_at"
         private const val KEY_GARDEN_NAME = "garden_name"
         private const val KEY_GARDEN_PLACE = "garden_place"
         private const val KEY_RETEST_REMINDERS = "retest_reminders"

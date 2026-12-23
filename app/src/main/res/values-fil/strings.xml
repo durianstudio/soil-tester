@@ -269,6 +269,10 @@
     </plurals>
     <string name="chooser_save_backup">I-save ang backup</string>
     <string name="snack_invalid_backup">Hindi wastong backup file</string>
+    <plurals name="snack_restored_account">
+        <item quantity="one">Naibalik ang 1 reading mula sa iyong account</item>
+        <item quantity="other">Naibalik ang %1$d na reading mula sa iyong account</item>
+    </plurals>
 
     <!-- Tabs and app shell -->
     <string name="tab_measure">Sukatin</string>

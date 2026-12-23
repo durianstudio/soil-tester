@@ -269,6 +269,10 @@
     </plurals>
     <string name="chooser_save_backup">Save backup</string>
     <string name="snack_invalid_backup">Invalid backup file</string>
+    <plurals name="snack_restored_account">
+        <item quantity="one">Restored 1 reading from your account</item>
+        <item quantity="other">Restored %1$d readings from your account</item>
+    </plurals>
 
     <!-- Tabs and app shell -->
     <string name="tab_measure">Measure</string>

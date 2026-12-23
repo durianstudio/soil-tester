@@ -95,6 +95,7 @@ object ApiClient {
                 r.longitude?.let { put("longitude", it) }
                 r.label?.let { put("label", it) }
                 r.deviceName?.let { put("device_name", it) }
+                r.crop?.let { put("crop", it) }
                 put("device_id", deviceId)
             })
         }
@@ -105,19 +106,61 @@ object ApiClient {
         }
     }
 
-    private suspend fun post(path: String, body: Any, token: String?): Result<JSONObject> = withContext(Dispatchers.IO) {
+    /** A reading as stored on the server, for restoring onto this phone. */
+    data class RemoteReading(
+        val timestamp: Long, val moisture: Float, val temperature: Float, val ec: Int, val ph: Float,
+        val nitrogen: Int, val phosphorus: Int, val potassium: Int,
+        val latitude: Double?, val longitude: Double?, val label: String?, val deviceName: String?, val crop: String?
+    )
+
+    data class Page(val readings: List<RemoteReading>, val serverTime: Long)
+
+    /**
+     * Readings uploaded to the account after [since] (server time), oldest first, [offset] into the list.
+     * Pass the first page's serverTime as the next [since].
+     */
+    suspend fun downloadReadings(token: String, since: Long, offset: Int, limit: Int): Result<Page> =
+        when (val r = request("GET", "/api/readings/sync?last_sync=$since&offset=$offset&limit=$limit", null, token)) {
+            is Result.Ok -> {
+                val arr = r.value.optJSONArray("readings") ?: JSONArray()
+                fun JSONObject.dbl(k: String) = if (isNull(k) || !has(k)) null else optDouble(k)
+                fun JSONObject.str(k: String) = if (isNull(k) || !has(k)) null else optString(k).ifBlank { null }
+                val list = (0 until arr.length()).map { i ->
+                    val o = arr.getJSONObject(i)
+                    RemoteReading(
+                        timestamp = o.getLong("recordedAt"),
+                        moisture = o.getDouble("moisture").toFloat(),
+                        temperature = o.getDouble("temperature").toFloat(),
+                        ec = Math.round(o.getDouble("ec")).toInt(),
+                        ph = o.getDouble("ph").toFloat(),
+                        nitrogen = Math.round(o.getDouble("nitrogen")).toInt(),
+                        phosphorus = Math.round(o.getDouble("phosphorus")).toInt(),
+                        potassium = Math.round(o.getDouble("potassium")).toInt(),
+                        latitude = o.dbl("latitude"), longitude = o.dbl("longitude"),
+                        label = o.str("label"), deviceName = o.str("deviceName"), crop = o.str("crop")
+                    )
+                }
+                Result.Ok(Page(list, r.value.optLong("serverTime", System.currentTimeMillis())))
+            }
+            is Result.Rejected -> r
+            is Result.Unreachable -> r
+        }
+
+    private suspend fun post(path: String, body: Any, token: String?): Result<JSONObject> = request("POST", path, body, token)
+
+    private suspend fun request(method: String, path: String, body: Any?, token: String?): Result<JSONObject> = withContext(Dispatchers.IO) {
         if (!enabled) return@withContext Result.Unreachable(L10n.s(R.string.api_not_set_up))
         try {
             val conn = (URL(BuildConfig.API_BASE_URL.trimEnd('/') + path).openConnection() as HttpURLConnection).apply {
-                requestMethod = "POST"
+                requestMethod = method
                 connectTimeout = 10_000
                 readTimeout = 20_000
-                doOutput = true
+                doOutput = body != null
                 setRequestProperty("Content-Type", "application/json")
                 token?.let { setRequestProperty("Authorization", "Bearer $it") }
             }
             try {
-                conn.outputStream.use { it.write(body.toString().toByteArray()) }
+                if (body != null) conn.outputStream.use { it.write(body.toString().toByteArray()) }
                 val status = conn.responseCode
                 val text = (if (status in 200..299) conn.inputStream else conn.errorStream)
                     ?.bufferedReader()?.use { it.readText() }.orEmpty()
