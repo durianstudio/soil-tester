@@ -11,3 +11,7 @@ local.properties
 keystore.properties
 *.jks
 *.keystore
+
+# Build output in every module, and Kotlin compiler caches
+build/
+.kotlin/

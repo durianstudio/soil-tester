@@ -1,0 +1,798 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Every string here also exists in values-fil/strings.xml (and the other way round). Change both together. -->
+<resources>
+
+    <!-- App -->
+    <string name="app_name">Linang</string>
+    <string name="backup_subject">Backup ng Linang – %1$s</string>
+
+    <!-- Sensors -->
+    <string name="sensor_moisture">Halumigmig</string>
+    <string name="sensor_temperature">Temperatura</string>
+    <string name="sensor_ec">Conductivity (EC)</string>
+    <string name="sensor_ec_short">Conductivity</string>
+    <string name="sensor_nitrogen">Nitrogen (N)</string>
+    <string name="sensor_nitrogen_short">Nitrogen</string>
+    <string name="sensor_phosphorus">Phosphorus (P)</string>
+    <string name="sensor_phosphorus_short">Phosphorus</string>
+    <string name="sensor_potassium">Potassium (K)</string>
+    <string name="sensor_potassium_short">Potassium</string>
+
+    <!-- Crops -->
+    <string name="crop_general">Pangkalahatan</string>
+    <string name="crop_general_singular">Pangkalahatan</string>
+    <string name="crop_tomatoes">Kamatis</string>
+    <string name="crop_tomatoes_singular">Kamatis</string>
+    <string name="crop_peppers">Sili</string>
+    <string name="crop_peppers_singular">Sili</string>
+    <string name="crop_lettuce">Letsugas</string>
+    <string name="crop_lettuce_singular">Letsugas</string>
+    <string name="crop_herbs">Halo-halong herbs</string>
+    <string name="crop_herbs_singular">Herb</string>
+    <string name="crop_citrus">Sitrus</string>
+    <string name="crop_citrus_singular">Sitrus</string>
+
+    <!-- Status and grade -->
+    <string name="status_optimal">Tama</string>
+    <string name="status_low">Mababa</string>
+    <string name="status_high">Mataas</string>
+    <string name="grade_good">Maayos</string>
+    <string name="grade_fair">Katamtaman</string>
+    <string name="grade_needs_care">Kailangang alagaan</string>
+
+    <!-- Headlines -->
+    <string name="headline_all_in_range">Lahat ay nasa tamang range</string>
+    <string name="headline_ph_acidic">Masyadong maasim ang pH</string>
+    <string name="headline_ph_alkaline">Masyadong alkaline ang pH</string>
+    <string name="headline_low">Mababa ang %2$s</string>
+    <string name="headline_high">Mataas ang %2$s</string>
+
+    <!-- Short advice (results) -->
+    <string name="advice_n_low_t">Kulang sa nitrogen</string>
+    <string name="advice_n_low_b">Maghalo ng pataba na mayaman sa nitrogen o ng compost, saka i-test muli ang bed na ito pagkalipas ng 10–14 araw.</string>
+    <string name="advice_n_high_t">Sobra ang nitrogen</string>
+    <string name="advice_n_high_b">Huwag munang maglagay ng nitrogen. Kapag sobra, puro dahon ang tutubo at kaunti ang bulaklak at bunga.</string>
+    <string name="advice_p_low_t">Kulang sa phosphorus</string>
+    <string name="advice_p_low_b">Maglagay ng bone meal o pataba na mataas sa phosphorus, saka i-test muli pagkalipas ng 2–3 linggo.</string>
+    <string name="advice_p_high_t">Sobra ang phosphorus</string>
+    <string name="advice_p_high_b">Itigil muna ang pataba na may phosphorus hanggang bumaba ito. Kapag sobra, hindi makukuha ng halaman ang zinc at iron.</string>
+    <string name="advice_k_low_t">Kulang sa potassium</string>
+    <string name="advice_k_low_b">Maglagay ng potash, abo ng kahoy o pataba na mataas sa potassium, saka i-test muli pagkalipas ng 10–14 araw.</string>
+    <string name="advice_k_high_t">Sobra ang potassium</string>
+    <string name="advice_k_high_b">Huwag munang maglagay ng pataba na may potassium. Kapag sobra, nahaharangan ang pagkuha ng calcium at magnesium.</string>
+    <string name="advice_ph_low_t">Masyadong maasim ang pH</string>
+    <string name="advice_ph_low_b">Maghalo ng apog nang paunti-unti, saka i-test muli pagkalipas ng 3–4 na linggo.</string>
+    <string name="advice_ph_high_t">Masyadong alkaline ang pH</string>
+    <string name="advice_ph_high_b">Maglagay ng compost o elemental sulfur para dahan-dahang bumaba ang pH, saka i-test muli pagkalipas ng 3–4 na linggo.</string>
+    <string name="advice_m_low_t">Tuyo ang lupa</string>
+    <string name="advice_m_low_b">Diligan nang malalim at maglagay ng mulch para manatili ang halumigmig.</string>
+    <string name="advice_m_high_t">Masyadong basa ang lupa</string>
+    <string name="advice_m_high_b">Bawasan ang pagdidilig at tingnan kung maayos ang daloy ng tubig palabas ng bed.</string>
+    <string name="advice_t_low_t">Malamig ang lupa</string>
+    <string name="advice_t_low_b">Masyadong malamig para sa karamihan ng punla. Maghintay ng mas mainit na araw o takpan ang bed.</string>
+    <string name="advice_t_high_t">Mainit ang lupa</string>
+    <string name="advice_t_high_b">Maglagay ng mulch na 5–10 cm ang kapal para manatiling malamig ang mga ugat.</string>
+    <string name="advice_ec_low_t">Kaunti ang natunaw na sustansya</string>
+    <string name="advice_ec_low_b">Mababa ang conductivity. Makatutulong ang balanced na pataba o compost.</string>
+    <string name="advice_ec_high_t">Naiipon ang asin sa lupa</string>
+    <string name="advice_ec_high_b">Mataas ang conductivity. Diligan nang malalim para maanod ang asin pababa sa ilalim ng mga ugat.</string>
+
+    <!-- Fix guide -->
+    <string name="fix_summary_all_good">Lahat ay nasa tamang range — i-test muli pagkalipas ng 3–4 na linggo.</string>
+    <string name="fix_summary">%1$s — %2$s at %3$s.</string>
+    <string name="fix_for_crop">" para sa %1$s"</string>
+    <string name="fix_h_ph_low">Masyadong maasim ang pH %1$s%2$s</string>
+    <string name="fix_h_ph_high">Masyadong alkaline ang pH %1$s%2$s</string>
+    <string name="fix_h_m_low">Masyadong tuyo ang lupa (halumigmig %1$s)%2$s</string>
+    <string name="fix_h_m_high">Masyadong basa ang lupa (halumigmig %1$s)%2$s</string>
+    <string name="fix_h_t_low">Masyadong malamig ang lupa sa %1$s%2$s</string>
+    <string name="fix_h_t_high">Masyadong mainit ang lupa sa %1$s%2$s</string>
+    <string name="fix_h_low">Mababa ang %4$s na %2$s%3$s</string>
+    <string name="fix_h_high">Mataas ang %4$s na %2$s%3$s</string>
+    <string name="fix_ph_low_why">Kapag mas mababa pa diyan, hirap itong kumuha ng sustansya.</string>
+    <string name="fix_ph_low_why_npk">Kapag mas mababa pa diyan, hirap itong kumuha ng sustansya, kahit nasa tamang range ang N, P at K.</string>
+    <string name="fix_ph_low_1">Maglagay ng apog (garden lime).</string>
+    <string name="fix_ph_low_1d">Ihalo ito sa ibabaw na 15 cm ng lupa at sundin ang dami na nakasulat sa sako.</string>
+    <string name="fix_ph_low_2">Diligan pagkatapos.</string>
+    <string name="fix_ph_low_2d">Mabagal ang epekto ng apog, kaya bigyan ito ng ilang linggo.</string>
+    <string name="fix_ph_low_3">I-test muli pagkalipas ng 4–6 na linggo</string>
+    <string name="fix_ph_low_3d">bago magtanim ng susunod na batch.</string>
+    <string name="fix_ph_high_why">Kapag mas mataas pa diyan, hindi makuha ng halaman ang iron at iba pang micronutrients.</string>
+    <string name="fix_ph_high_why_npk">Kapag mas mataas pa diyan, hindi makuha ng halaman ang iron at iba pang micronutrients, kahit nasa tamang range ang N, P at K.</string>
+    <string name="fix_ph_high_1">Maghalo ng compost o elemental sulfur.</string>
+    <string name="fix_ph_high_1d">Ihalo sa ibabaw na 15 cm ng lupa; kaunti lang sa sulfur.</string>
+    <string name="fix_ph_high_2">Itigil ang paglalagay ng apog o abo ng kahoy.</string>
+    <string name="fix_ph_high_2d">Pareho silang nagpapataas ng pH.</string>
+    <string name="fix_ph_high_3">I-test muli pagkalipas ng 4–6 na linggo</string>
+    <string name="fix_ph_high_3d">— mabagal bumaba ang pH.</string>
+    <string name="fix_n_low_why">Kapag kulang sa nitrogen, namumutla ang mga dahon at bumabagal ang paglaki.</string>
+    <string name="fix_n_low_1">Maglagay ng compost o pataba na mayaman sa nitrogen.</string>
+    <string name="fix_n_low_1d">Puwede ang ipot ng manok o urea; sundin ang dami na nakasulat sa sako.</string>
+    <string name="fix_n_low_2">Diligan nang mabuti.</string>
+    <string name="fix_n_low_2d">Kailangan ng tubig para umabot ang nitrogen sa mga ugat.</string>
+    <string name="fix_n_low_3">I-test muli pagkalipas ng 10–14 araw</string>
+    <string name="fix_n_low_3d">para makita kung tumaas na ito.</string>
+    <string name="fix_n_high_why">Kapag sobra ang nitrogen, madahon ang halaman pero kaunti ang bulaklak at bunga.</string>
+    <string name="fix_n_high_1">Huwag munang maglagay ng nitrogen.</string>
+    <string name="fix_n_high_1d">Maghintay hanggang sa susunod na test.</string>
+    <string name="fix_n_high_2">Diligan nang malalim nang isa o dalawang beses.</string>
+    <string name="fix_n_high_2d">Naaanod nito ang sobra pababa sa ilalim ng mga ugat.</string>
+    <string name="fix_n_high_3">I-test muli pagkalipas ng 2–3 linggo.</string>
+    <string name="fix_p_low_why">Kapag kulang sa phosphorus, mahina ang mga ugat at kaunti ang bulaklak.</string>
+    <string name="fix_p_low_1">Maglagay ng bone meal o rock phosphate.</string>
+    <string name="fix_p_low_1d">Ihalo ito sa paligid ng mga ugat, hindi lang sa ibabaw.</string>
+    <string name="fix_p_low_2">Panatilihing tama ang pH.</string>
+    <string name="fix_p_low_2d">Hindi nakukuha ang phosphorus kapag maasim o alkaline ang lupa.</string>
+    <string name="fix_p_low_3">I-test muli pagkalipas ng 3–4 na linggo.</string>
+    <string name="fix_p_high_why">Kapag sobra ang phosphorus, nahaharangan ang zinc at iron.</string>
+    <string name="fix_p_high_1">Itigil ang pataba na may phosphorus.</string>
+    <string name="fix_p_high_1d">Gumamit muna ng pataba na nitrogen o potassium lang ang laman.</string>
+    <string name="fix_p_high_2">Compost ang ilagay, hindi dumi ng hayop.</string>
+    <string name="fix_p_high_2d">Nagdaragdag pa ng phosphorus ang dumi ng hayop.</string>
+    <string name="fix_p_high_3">I-test muli sa susunod na taniman.</string>
+    <string name="fix_p_high_3d">Mabagal bumaba ang phosphorus.</string>
+    <string name="fix_k_low_why">Kapag kulang sa potassium, humihina ang tangkay at lumiliit at hindi gaanong tumatamis ang bunga.</string>
+    <string name="fix_k_low_1">Maglagay ng potash o abo ng kahoy.</string>
+    <string name="fix_k_low_1d">Manipis na patong ng abo, o pataba na mataas sa K ayon sa dami na nasa sako.</string>
+    <string name="fix_k_low_2">Diligan pagkatapos.</string>
+    <string name="fix_k_low_3">I-test muli pagkalipas ng 10–14 araw.</string>
+    <string name="fix_k_high_why">Kapag sobra ang potassium, nahaharangan ang calcium at magnesium.</string>
+    <string name="fix_k_high_1">Itigil ang pataba na may potassium at ang abo ng kahoy.</string>
+    <string name="fix_k_high_2">Diligan nang malalim.</string>
+    <string name="fix_k_high_2d">Nakatutulong ito na maanod ang sobra pababa sa ilalim ng mga ugat.</string>
+    <string name="fix_k_high_3">I-test muli pagkalipas ng 3–4 na linggo.</string>
+    <string name="fix_m_low_why">Nahihirapan ang mga ugat sa tuyong lupa at hindi umaabot sa kanila ang sustansya.</string>
+    <string name="fix_m_low_1">Diligan nang malalim.</string>
+    <string name="fix_m_low_1d">Mas mabuti ang isang matagal na dilig kaysa ilang mabilisang wisik.</string>
+    <string name="fix_m_low_2">Lagyan ng mulch ang bed.</string>
+    <string name="fix_m_low_2d">Napapanatili ng 5 cm na dayami o tuyong dahon ang halumigmig.</string>
+    <string name="fix_m_low_3">I-test muli bukas</string>
+    <string name="fix_m_low_3d">kapag kumalat na ang tubig.</string>
+    <string name="fix_m_high_why">Hindi makahinga ang mga ugat na lubog sa tubig at nagsisimulang mabulok.</string>
+    <string name="fix_m_high_1">Huwag munang magdilig nang ilang araw.</string>
+    <string name="fix_m_high_2">Tingnan ang daluyan ng tubig.</string>
+    <string name="fix_m_high_2d">Bungkalin ang siksik na lupa o itaas ang bed kung naiipon ang tubig.</string>
+    <string name="fix_m_high_3">I-test muli pagkalipas ng 3–4 na araw.</string>
+    <string name="fix_t_low_why">Pinababagal ng malamig na lupa ang paglaki ng ugat at pagsibol ng buto.</string>
+    <string name="fix_t_low_1">Maghintay ng mas mainit na araw</string>
+    <string name="fix_t_low_1d">bago ilipat ang mga punla.</string>
+    <string name="fix_t_low_2">Takpan ang bed.</string>
+    <string name="fix_t_low_2d">Pinaiinit ng malinaw na plastik o row cover ang lupa.</string>
+    <string name="fix_t_low_3">I-test muli pagkalipas ng isang linggo.</string>
+    <string name="fix_t_high_why">Nahihirapan ang mga ugat sa mainit na lupa at mabilis itong matuyo.</string>
+    <string name="fix_t_high_1">Maglagay ng mulch na 5–10 cm ang kapal.</string>
+    <string name="fix_t_high_1d">Nililiman nito ang lupa at pinananatiling malamig ang mga ugat.</string>
+    <string name="fix_t_high_2">Magdilig nang maaga sa umaga.</string>
+    <string name="fix_t_high_3">I-test muli pagkalipas ng isang linggo.</string>
+    <string name="fix_ec_low_why">Kapag mababa ang conductivity, kaunti ang natunaw na sustansya sa lupa.</string>
+    <string name="fix_ec_low_1">Maglagay ng compost o balanced na pataba.</string>
+    <string name="fix_ec_low_1d">Sundin ang dami na nakasulat sa sako.</string>
+    <string name="fix_ec_low_2">Diligan pagkatapos.</string>
+    <string name="fix_ec_low_3">I-test muli pagkalipas ng 2 linggo.</string>
+    <string name="fix_ec_high_why">Kapag mataas ang conductivity, naiipon ang asin at puwedeng masunog ang mga ugat.</string>
+    <string name="fix_ec_high_1">Diligan nang malalim para maanod ang asin</string>
+    <string name="fix_ec_high_1d">pababa sa ilalim ng mga ugat.</string>
+    <string name="fix_ec_high_2">Bawasan ang pataba</string>
+    <string name="fix_ec_high_2d">hanggang bumaba ito.</string>
+    <string name="fix_ec_high_3">I-test muli pagkalipas ng 1–2 linggo.</string>
+
+    <!-- Probe check -->
+    <string name="probe_issue_dry">Halos hindi kailanman ganap na tuyo ang lupa sa garden bed.</string>
+    <string name="probe_issue_zero">Kapag zero, kadalasan ay hangin ang nadidikit sa mga prong.</string>
+    <string name="probe_issue_unsettled">Patuloy na nagbago ang %1$s at hindi tumigil sa isang value.</string>
+
+    <!-- Calibration problems -->
+    <string name="cal_err_swapped">Mas mataas ang nabasa sa pH 4.0 na solution kaysa sa pH 7.0. Tingnan kung hindi nagkapalit ang mga bote.</string>
+    <string name="cal_err_span">%1$s pH ang layo ng nabasa sa dalawang solution. Dapat ay mga 3 ang layo. Kadalasan ay naaayos ito ng bagong solution.</string>
+    <string name="cal_err_offset">Masyadong malayo ang nabasa sa tamang value ng solution para maitama nang ligtas. Baka kailangang linisin o palitan ang probe.</string>
+    <string name="cal_err_ec_zero">Zero ang nabasa ng probe. Siguraduhing nakalubog nang buo ang dalawang prong sa solution.</string>
+    <string name="cal_err_ec_far">%1$d µS/cm ang nabasa ng probe, masyadong malayo sa %2$d para maitama nang ligtas. Tingnan kung %2$d µS/cm na solution ang gamit mo.</string>
+
+    <!-- Inbox -->
+    <string name="inbox_care_title">Kailangang alagaan ang %1$s</string>
+    <string name="inbox_care_your_soil">Ang iyong lupa</string>
+    <string name="inbox_care_body">%1$s. Tingnan kung paano ito aayusin.</string>
+    <string name="inbox_retest_title">Oras na para i-test muli ang %1$s</string>
+    <string name="inbox_retest_never">Isaksak ang probe at kumuha ng reading para makita ang lagay nito.</string>
+    <plurals name="inbox_retest_since">
+        <item quantity="one">%1$d araw na mula sa huli mong test.</item>
+        <item quantity="other">%1$d araw na mula sa huli mong test.</item>
+    </plurals>
+    <string name="inbox_retest_ok">%1$s Tingnan kung maayos pa rin ito.</string>
+    <string name="inbox_retest_check">%1$s Tingnan kung bumalik na sa tamang range ang %2$s.</string>
+    <string name="inbox_weekly_title">Lingguhang buod</string>
+    <string name="inbox_weekly_one">Average na score na %1$d para sa %2$s.</string>
+    <string name="inbox_weekly_many">Average na score na %1$d sa %2$d na plot. %3$s ang pinakamaayos mong bed.</string>
+    <string name="inbox_cal_title">Kailangang i-calibrate ang %1$s sa %2$s</string>
+    <string name="inbox_cal_body_ph">Kapag nagca-calibrate ka tuwing %1$d buwan, nananatiling tumpak ang pH reading.</string>
+    <string name="inbox_cal_body_ec">Kapag nagca-calibrate ka tuwing %1$d buwan, nananatiling tumpak ang conductivity reading.</string>
+
+    <!-- Sync -->
+    <plurals name="sync_title">
+        <item quantity="one">Na-sync ang 1 reading</item>
+        <item quantity="other">Na-sync ang %1$d na reading</item>
+    </plurals>
+    <string name="sync_body_none">Naka-back up na ang mga ito sa iyong account.</string>
+    <string name="sync_body_one">Naka-back up na ang %1$s sa iyong account.</string>
+    <string name="sync_body_two">Naka-back up na ang %1$s at %2$s sa iyong account.</string>
+    <string name="sync_body_more">Naka-back up na ang %1$s, %2$s at %3$d pa sa iyong account.</string>
+    <string name="api_not_set_up">Hindi naka-set up ang pag-sync sa bersyong ito ng app</string>
+    <string name="api_error">Nagkaproblema (error %1$d)</string>
+    <string name="api_no_connection">Walang koneksyon</string>
+
+    <!-- Reminders -->
+    <string name="reminder_channel">Paalala sa muling pag-test</string>
+    <string name="reminder_text">Isaksak ang probe at kumuha ng reading para makita kung gumanda na.</string>
+
+    <!-- Dates -->
+    <string name="date_today_time">Ngayon, %1$s</string>
+    <string name="date_yesterday_time">Kahapon, %1$s</string>
+    <string name="date_day_time">%1$s, %2$s</string>
+    <string name="date_today_lower">ngayon, %1$s</string>
+    <string name="date_yesterday_lower">kahapon</string>
+    <string name="date_yesterday">Kahapon</string>
+
+    <!-- Snackbars and errors -->
+    <string name="snack_signed_in">Naka-sign in bilang %1$s</string>
+    <string name="err_cant_reach">Hindi maabot ang Linang ngayon. Tingnan ang signal mo at subukan ulit.</string>
+    <string name="snack_logged_out">Naka-log out ka na. Nananatili sa phone na ito ang iyong mga reading.</string>
+    <plurals name="snack_synced">
+        <item quantity="one">Na-sync ang 1 reading</item>
+        <item quantity="other">Na-sync ang %1$d na reading</item>
+    </plurals>
+    <string name="snack_all_synced">Naka-sync na ang lahat</string>
+    <string name="snack_sign_in_to_back_up">Mag-sign in para ma-back up ang iyong mga reading</string>
+    <string name="snack_still_offline">Wala pa ring signal. Ligtas ang iyong mga reading sa phone na ito.</string>
+    <string name="snack_sync_failed">Hindi ma-sync: %1$s</string>
+    <string name="err_no_sensor">Walang nakitang soil sensor. Isaksak ang USB device.</string>
+    <string name="err_usb_denied">Hindi pinayagan ang USB</string>
+    <string name="err_usb_required">Kailangan ng pahintulot sa USB</string>
+    <string name="err_cant_open">Hindi mabuksan ang device</string>
+    <string name="snack_reading_deleted">Nabura ang reading</string>
+    <string name="snack_all_deleted">Nabura ang lahat ng reading</string>
+    <string name="snack_plot_added">Naidagdag ang %1$s</string>
+    <string name="snack_remind_on">Ipapaalala namin na i-test muli ang %1$s sa %2$s</string>
+    <string name="snack_reminder_cancelled">Kinansela ang paalala</string>
+    <string name="snack_saved_to">Na-save sa %1$s</string>
+    <string name="snack_history">Kasaysayan</string>
+    <string name="snack_ph_calibrated">Na-calibrate ang pH sensor</string>
+    <string name="snack_ec_calibrated">Na-calibrate ang conductivity</string>
+    <string name="snack_factory_ph">Ibinalik sa factory na pH reading</string>
+    <string name="snack_factory_ec">Ibinalik sa factory na conductivity reading</string>
+    <plurals name="snack_restored">
+        <item quantity="one">Naibalik ang 1 reading</item>
+        <item quantity="other">Naibalik ang %1$d na reading</item>
+    </plurals>
+    <plurals name="snack_backup_created">
+        <item quantity="one">Nagawa ang backup (1 reading)</item>
+        <item quantity="other">Nagawa ang backup (%1$d na reading)</item>
+    </plurals>
+    <string name="chooser_save_backup">I-save ang backup</string>
+    <string name="snack_invalid_backup">Hindi wastong backup file</string>
+
+    <!-- Tabs and app shell -->
+    <string name="tab_measure">Sukatin</string>
+    <string name="tab_history">Kasaysayan</string>
+    <string name="tab_map">Mapa</string>
+    <string name="tab_plots">Taniman</string>
+    <string name="tab_settings">Setting</string>
+    <string name="chooser_share_report">Ibahagi ang report</string>
+    <string name="chooser_export">I-export ang mga reading</string>
+    <string name="snack_nothing_to_back_up">Walang reading na iba-back up</string>
+    <string name="snack_nothing_to_export">Walang reading na ie-export</string>
+    <string name="chart_today">Ngayon</string>
+
+    <!-- Measure: no probe (8a) and connect (1) -->
+    <string name="noprobe_title">Isaksak ang iyong probe</string>
+    <string name="noprobe_sub">Wala pa kaming nakikitang probe sa USB-C port ng phone na ito.</string>
+    <string name="noprobe_declined">Hindi pinayagan ang USB access</string>
+    <string name="noprobe_none">Walang nakitang probe</string>
+    <string name="noprobe_tip1">Itulak nang buo ang USB-C plug sa magkabilang dulo.</string>
+    <string name="noprobe_tip2">Gamitin ang cable na kasama ng probe. May mga charging cable na hindi nakapagpapadala ng data.</string>
+    <string name="noprobe_tip3">Sa ilang Android phone, buksan muna ang “OTG” sa Settings.</string>
+    <string name="try_again">Subukan ulit</string>
+    <string name="noprobe_past">Tingnan ang mga lumang reading</string>
+    <string name="noprobe_demo">Subukan gamit ang demo probe</string>
+    <string name="cd_how_to_sample">Paano kumuha ng sample</string>
+    <string name="connect_title">Ikonekta ang iyong probe</string>
+    <string name="connect_sub">Isaksak ang soil probe sa USB-C port ng iyong phone. Kusa namin itong makikita.</string>
+    <string name="probe_connected">Nakakonekta ang probe</string>
+    <string name="probe_demo_badge">DEMO</string>
+    <string name="meta_model">Modelo</string>
+    <string name="meta_soil_probe">Soil probe</string>
+    <string name="meta_location">Lokasyon</string>
+    <string name="meta_gps_fixed">May GPS na</string>
+    <string name="meta_no_gps">Wala pang GPS</string>
+    <string name="measuring_in">Susukatin sa</string>
+    <string name="plot_crop">%1$s · %2$s</string>
+    <string name="no_plot_general">Walang plot · pangkalahatang target</string>
+    <string name="cd_change_plot">Palitan ang plot</string>
+    <string name="start_reading">Simulan ang pagsukat</string>
+    <string name="picker_title">Saan ka susukat?</string>
+    <string name="no_plot">Walang plot</string>
+    <string name="picker_no_plot_sub">Ihambing sa pangkalahatang target; sa Kasaysayan lang ise-save</string>
+    <string name="add_a_plot">Magdagdag ng plot</string>
+    <string name="cd_selected">Napili</string>
+
+    <!-- Live reading (2, 8b, 8c) -->
+    <string name="live_reading_soil">Binabasa ang lupa</string>
+    <string name="live_paused_title">Naka-pause ang pagbasa</string>
+    <string name="live_check_title">Tingnan ang probe</string>
+    <string name="live_instructions">Ibaon ang dalawang prong nang 10–15 cm sa lupa at huwag galawin ang probe hanggang tumigil ang bawat sensor.</string>
+    <string name="view_results">Tingnan ang resulta</string>
+    <string name="read_again">Basahin ulit</string>
+    <string name="live_hold_still">Huwag galawin — mga 10 segundo lang ito.</string>
+    <string name="live_disconnected_at">Natanggal ang probe sa %1$d%%</string>
+    <string name="live_disconnected_body">Isaksak itong muli. Uulitin namin ang pagbasa para iisang test lang ang pinagmulan ng lahat ng value.</string>
+    <string name="live_start_again">Magsimula ulit</string>
+    <string name="live_plugged_start_again">Nakasaksak na, magsimula ulit</string>
+    <string name="live_cancel">Kanselahin ang pagbasa</string>
+    <string name="live_bad_title">Mukhang mali ang mga reading na ito</string>
+    <string name="live_bad_body">Baka wala sa lupa ang probe. Hindi namin sine-save ang test na ito.</string>
+    <string name="try_this">Subukan ito</string>
+    <string name="live_try1">Ibaon ang dalawang prong nang 10–15 cm sa lupa.</string>
+    <string name="live_try2">Sobrang tuyo ba ang lupa? Diligan nang kaunti at maghintay ng 10 minuto.</string>
+    <string name="live_try3">Punasan nang malinis ang mga prong, saka huwag nang galawin ang probe.</string>
+    <string name="cd_close">Isara</string>
+    <string name="probe_disconnected">Natanggal ang probe</string>
+    <string name="live_paused">Naka-pause</string>
+    <string name="live_complete">Tapos na ang pagbasa</string>
+    <string name="live_reading">Binabasa…</string>
+    <string name="cd_settled">Steady na</string>
+    <string name="live_not_read">Hindi nabasa</string>
+    <string name="live_no_steady">Walang steady na value</string>
+
+    <!-- Results (3) -->
+    <string name="cd_back">Bumalik</string>
+    <string name="results_title">Resulta</string>
+    <string name="cd_share_report">Ibahagi ang report</string>
+    <plurals name="results_sub">
+        <item quantity="one">%1$s · %2$d sensor</item>
+        <item quantity="other">%1$s · %2$d sensor</item>
+    </plurals>
+    <string name="readings">Mga reading</string>
+    <string name="targets_for">Target: %1$s</string>
+    <string name="all_in_range_title">Nasa tamang range ang lahat</string>
+    <string name="results_good_body">Maayos ang bed na ito para sa %1$s. I-test muli pagkalipas ng 3–4 na linggo o pagkatapos ng malakas na ulan.</string>
+    <string name="delete_reading">Burahin ang reading na ito</string>
+    <string name="delete_reading_q">Burahin ang reading na ito?</string>
+    <string name="delete_reading_body">Mawawala ito sa Kasaysayan, sa mapa at sa trend ng plot.</string>
+    <string name="delete">Burahin</string>
+    <string name="cancel">Kanselahin</string>
+    <string name="saving">Sine-save…</string>
+    <string name="save_to">I-save sa %1$s</string>
+    <string name="soil_health_caps">KALUSUGAN NG LUPA</string>
+    <string name="score_grade">" / 100 · %1$s"</string>
+    <string name="results_in_range">%1$d sa %2$d na reading ang nasa tamang range para sa %3$s.</string>
+    <string name="cd_details">Detalye</string>
+    <string name="target_range">Target: %1$s</string>
+    <string name="nutrients_npk">Sustansya (NPK)</string>
+
+    <!-- pH detail (4) -->
+    <string name="ph_most_crops">karamihan ng pananim</string>
+    <string name="ph_band_target">target range</string>
+    <string name="ph_band_crop">target range ng %1$s</string>
+    <string name="soil_ph">pH ng lupa</string>
+    <string name="cd_about_ph">Tungkol sa pH</string>
+    <string name="ph_inside">%1$s. Pasok na pasok sa tamang range para sa %2$s (%3$s).</string>
+    <string name="ph_below">%1$s. Mas mababa sa tamang range para sa %2$s (%3$s).</string>
+    <string name="ph_above">%1$s. Mas mataas sa tamang range para sa %2$s (%3$s).</string>
+    <string name="ph_target">Target</string>
+    <string name="ph_crop_target">Target ng %2$s</string>
+    <string name="history">Kasaysayan</string>
+    <string name="recent">Kamakailan</string>
+    <string name="season">Season</string>
+    <string name="this_plot">plot na ito</string>
+    <string name="ph_only_one">Isa pa lang ang pH reading para sa %1$s. Kulay na guhit = %2$s.</string>
+    <string name="ph_shaded">Kulay na guhit = %1$s</string>
+    <string name="what_this_means">Ano ang ibig sabihin nito</string>
+    <string name="ph_most_take_up">Pinakamahusay kumuha ng sustansya ang karamihan ng pananim sa pH na %1$s hanggang %2$s.</string>
+    <string name="ph_crop_take_up">Pinakamahusay kumuha ng sustansya ang ugat ng %4$s sa pH na %2$s hanggang %3$s.</string>
+    <string name="ph_retest_rain">I-test muli pagkatapos ng malakas na ulan o pagpapataba.</string>
+    <string name="got_it">Sige</string>
+    <string name="ph_about_title">Tungkol sa pH ng lupa</string>
+    <string name="ph_about_body">Ipinapakita ng pH kung gaano kaasim o ka-alkaline ang iyong lupa, mula 0 hanggang 14. Neutral ang 7.\n\nSampung beses na mas malakas ang bawat isang buong hakbang, kaya sampung beses na mas maasim ang pH 5.5 kaysa sa 6.5.\n\nPinakamadaling makuha ng ugat ang karamihan ng sustansya sa pH na mga 6 hanggang 7. Pinatataas ng apog ang pH; pinabababa naman ito ng sulfur at compost. Parehong mabagal ang epekto, kaya baguhin ito nang paunti-unti.</string>
+    <string name="ph_strong_acid">Napakaasim</string>
+    <string name="ph_mod_acid">Katamtamang maasim</string>
+    <string name="ph_slight_acid">Bahagyang maasim</string>
+    <string name="ph_neutral">Neutral</string>
+    <string name="ph_slight_alk">Bahagyang alkaline</string>
+    <string name="ph_mod_alk">Katamtamang alkaline</string>
+    <string name="ph_strong_alk">Napaka-alkaline</string>
+    <string name="ph_first">Ito ang unang pH reading para sa %1$s. I-test muli pagkalipas ng ilang linggo para makita ang trend.</string>
+    <string name="ph_steady">Hindi nagbago ang pH sa huli mong %1$d na reading.</string>
+    <string name="ph_risen">Tumaas nang %1$s ang pH sa huli mong %2$d na reading.</string>
+    <string name="ph_dropped">Bumaba nang %1$s ang pH sa huli mong %2$d na reading.</string>
+    <string name="ph_adv_stop_lime">" Itigil ang paglalagay ng apog at maghalo ng compost o sulfur."</string>
+    <string name="ph_adv_hold_lime">" Huwag munang maglagay ng apog."</string>
+    <string name="ph_adv_add_lime">" Oras na para maghalo ng kaunting apog."</string>
+    <string name="ph_adv_easy">" Bawasan ang mga patabang nagpapaasim."</string>
+    <string name="ph_scale_acid">0 · Maasim</string>
+    <string name="ph_scale_neutral">7 · Neutral</string>
+    <string name="ph_scale_alk">14 · Alkaline</string>
+    <string name="ph_trend_title">Trend</string>
+
+    <!-- Plots (7) and first run (9a) -->
+    <string name="plots_title">Taniman</string>
+    <plurals name="plots_count">
+        <item quantity="one">%1$d plot</item>
+        <item quantity="other">%1$d plot</item>
+    </plurals>
+    <string name="recently_tested">Bagong test</string>
+    <string name="needs_care_first">Unahin ang may problema</string>
+    <plurals name="plots_need_care">
+        <item quantity="one">1 plot ang kailangang alagaan</item>
+        <item quantity="other">%1$d plot ang kailangang alagaan</item>
+    </plurals>
+    <string name="see_on_map">Tingnan sa mapa</string>
+    <string name="tested_when">Na-test %1$s</string>
+    <string name="not_tested_yet">Hindi pa na-test</string>
+    <string name="tap_to_test">I-tap para i-test ang plot na ito</string>
+    <string name="retest_due">I-test muli sa %1$s</string>
+    <string name="no_plots_title">Wala pang plot</string>
+    <string name="no_plots_body">Idagdag ang bawat bed o lugar na tine-test mo, kasama ang pananim nito, para maihambing ang bawat reading sa tamang target.</string>
+    <string name="setup_title">Mabuhay! Ihanda natin ang iyong taniman.</string>
+    <string name="setup_sub">Magdagdag muna ng plot, para alam ng bawat reading kung saang bed ito galing at para saang pananim.</string>
+    <string name="setup_step1">Idagdag ang una mong plot</string>
+    <string name="setup_step1_sub">Pangalan, pananim at laki</string>
+    <string name="setup_step2">Isaksak ang probe</string>
+    <string name="setup_step2_sub">USB-C, direkta sa iyong phone</string>
+    <string name="setup_step3">Kunin ang una mong reading</string>
+    <string name="setup_step3_sub">Mga isang minuto</string>
+    <string name="setup_skip">Laktawan muna, kumuha lang ng reading</string>
+    <string name="next">Susunod</string>
+
+    <!-- Add a plot (9b) -->
+    <string name="step_1_of_3">Hakbang 1 sa 3</string>
+    <string name="plot_name">Pangalan ng plot</string>
+    <string name="plot_name_hint">hal. North bed</string>
+    <string name="whats_growing">Ano ang nakatanim dito?</string>
+    <string name="crop_other">Iba pa</string>
+    <string name="size">Laki</string>
+    <string name="optional">Opsyonal</string>
+    <string name="unit">Yunit</string>
+    <string name="location">Lokasyon</string>
+    <string name="general_targets">Pangkalahatang target</string>
+    <string name="targets_for_crop">Target para sa %1$s</string>
+    <string name="set_by_crop">Batay sa pananim</string>
+    <string name="n_ppm">N ppm</string>
+    <string name="save_plot_connect">I-save ang plot at ikonekta ang probe</string>
+    <string name="save_plot">I-save ang plot</string>
+    <string name="not_pinned">Hindi naka-pin sa mapa</string>
+    <string name="not_pinned_sub">Itinatala pa rin ng mga reading kung saan kinuha ang mga ito</string>
+    <string name="finding_location">Hinahanap kung nasaan ka…</string>
+    <string name="turn_on_location">Buksan ang location para i-pin ang plot na ito</string>
+    <string name="using_location">Ginagamit ang kinatatayuan mo</string>
+    <string name="refresh">I-refresh</string>
+    <string name="dont_pin">Huwag i-pin</string>
+    <string name="pin_it">I-pin</string>
+
+    <!-- Plot results (10) -->
+    <string name="plot_not_tested_body">Kumuha ng reading dito para makita kung paano naihahambing ang lupa sa target ng %1$s.</string>
+    <string name="test_this_plot">I-test ang plot na ito</string>
+    <string name="plot_good_body">Maayos ang bed na ito para sa %1$s. I-test muli pagkalipas ng mga 4 na linggo, o pagkatapos ng malakas na ulan o pagpapataba.</string>
+    <string name="other_readings">Iba pang reading</string>
+    <string name="remind_retest">Paalalahanan akong mag-test muli</string>
+    <string name="reminder_set">May paalala sa %1$s · Kanselahin</string>
+    <string name="test_this_plot_now">I-test ang plot na ito ngayon</string>
+    <string name="plot_all_fine">Nasa tamang range para sa %2$s ang lahat ng %1$d na reading.</string>
+    <string name="plot_one_problem">Maayos ang %1$d sa %2$d na reading. Ang %4$s ang problema.</string>
+    <string name="plot_two_problems">Maayos ang %1$d sa %2$d na reading. Kailangang asikasuhin ang %3$s at %4$s.</string>
+    <string name="plot_many_problems">Maayos ang %1$d sa %2$d na reading. Ang %4$s ang pinakakailangang asikasuhin.</string>
+    <string name="most_crops_best">Pinakamainam sa karamihan ng pananim ang %1$s. %2$s</string>
+    <string name="crop_best">Pinakamainam sa %4$s ang %2$s. %3$s</string>
+    <string name="scale_acidic_4">4 · maasim</string>
+    <string name="scale_alkaline_9">9 · alkaline</string>
+    <string name="trend_falling">Bumababa sa %1$d na test</string>
+    <string name="trend_rising">Tumataas sa %1$d na test</string>
+    <string name="trend_last">Huling %1$d na test</string>
+    <string name="how_to_fix">Paano ito aayusin</string>
+    <string name="ok">OK</string>
+
+    <!-- History (5) -->
+    <string name="all_soil_tests">lahat ng soil test</string>
+    <string name="cd_show_on_map">Ipakita sa mapa</string>
+    <string name="no_tests_title">Wala pang test</string>
+    <string name="no_tests_body">Lalabas dito ang bawat reading na ise-save mo, pinakabago muna, kasama ang score nito.</string>
+    <string name="take_a_reading">Kumuha ng reading</string>
+    <string name="all">Lahat</string>
+    <string name="tests_shown">Mga test</string>
+    <string name="avg_score">Avg. score</string>
+    <string name="last_test">Huling test</string>
+    <string name="this_week">Ngayong linggo</string>
+    <string name="last_week">Noong isang linggo</string>
+    <string name="earlier_in">Mas maaga ngayong %1$s</string>
+
+    <!-- Map (6) -->
+    <string name="test_locations">Mga lugar ng test</string>
+    <plurals name="tests_count">
+        <item quantity="one">%1$d test</item>
+        <item quantity="other">%1$d test</item>
+    </plurals>
+    <string name="list_view">Listahan</string>
+    <string name="latest_per_plot">Bawat plot</string>
+    <string name="all_tests_n">Lahat ng test (%1$d)</string>
+    <string name="legend_good">Maayos 80+</string>
+    <string name="legend_fair">Katamtaman 65–79</string>
+    <string name="cd_zoom_in">Mag-zoom in</string>
+    <string name="cd_zoom_out">Mag-zoom out</string>
+    <string name="cd_show_all">Ipakita ang lahat ng test</string>
+    <string name="osm_credit">© OpenStreetMap contributors</string>
+    <string name="score">Score</string>
+    <string name="test_here">I-test dito</string>
+    <string name="temp_short">Temp</string>
+    <string name="map_empty_title">Wala pang test sa mapa</string>
+    <string name="map_empty_loc">Naka-pin ang bawat reading kung saan mo ito kinuha. Mag-save ng reading at lalabas ito rito.</string>
+    <string name="map_empty_noloc">Naka-pin ang bawat reading kung saan mo ito kinuha. Buksan ang location para mailagay sa mapa ang iyong mga reading.</string>
+    <string name="map_view_results">Resulta</string>
+
+    <!-- Settings (11) -->
+    <string name="settings_title">Setting</string>
+    <string name="probe">Probe</string>
+    <string name="not_connected">Hindi nakakonekta</string>
+    <string name="demo_probe">Demo probe</string>
+    <string name="connected_usb">Nakakonekta · USB-C</string>
+    <string name="simulated">Simulated</string>
+    <string name="connect">Ikonekta</string>
+    <string name="calibrate_ph">I-calibrate ang pH sensor</string>
+    <string name="calibrate_ec">I-calibrate ang conductivity</string>
+    <string name="garden_and_units">Taniman at mga unit</string>
+    <string name="add_a_name">Magdagdag ng pangalan</string>
+    <string name="garden">Taniman</string>
+    <string name="temperature">Temperatura</string>
+    <string name="theme">Tema</string>
+    <string name="auto">Auto</string>
+    <string name="light">Maliwanag</string>
+    <string name="dark">Madilim</string>
+    <string name="language">Wika</string>
+    <string name="alerts_and_sync">Mga alerto at sync</string>
+    <string name="retest_reminders">Paalala sa muling pag-test</string>
+    <string name="notifs_off">Naka-off ang notifications ng app na ito sa Android settings</string>
+    <string name="retest_reminders_sub">Kapag oras na para i-test muli ang isang plot</string>
+    <string name="see_all_notifs">Tingnan ang lahat ng notification</string>
+    <string name="waiting_to_sync">Mga reading na hindi pa na-sync</string>
+    <string name="your_readings">Ang iyong mga reading</string>
+    <string name="back_up">I-back up ang mga reading</string>
+    <string name="back_up_sub">Mag-save ng kopya sa file o sa ibang app</string>
+    <string name="export_csv">I-export bilang spreadsheet</string>
+    <string name="export_csv_sub">CSV file para sa Excel o Google Sheets</string>
+    <string name="restore">Ibalik mula sa backup</string>
+    <string name="restore_sub">Idagdag ang mga reading mula sa backup file</string>
+    <string name="delete_all">Burahin ang lahat ng reading</string>
+    <plurals name="readings_on_phone">
+        <item quantity="one">%1$d reading sa phone na ito</item>
+        <item quantity="other">%1$d na reading sa phone na ito</item>
+    </plurals>
+    <string name="log_out">Mag-log out</string>
+    <string name="version">Linang · bersyon %1$s</string>
+    <string name="log_out_q">Mag-log out?</string>
+    <string name="log_out_body">Mananatili sa phone na ito ang iyong mga plot at reading. Hindi maba-back up ang mga bagong reading hanggang mag-log in ka ulit.</string>
+    <string name="delete_all_q">Burahin ang lahat ng reading?</string>
+    <string name="delete_all_body">Permanenteng mabubura ang lahat ng %1$d na reading sa phone na ito. Mananatili ang iyong mga plot. Mag-back up muna kung baka kailanganin mo pa ang mga ito.</string>
+    <string name="delete_all_btn">Burahin lahat</string>
+    <string name="your_account">Ang iyong account</string>
+    <string name="back_up_your_readings">I-back up ang iyong mga reading</string>
+    <string name="log_in_or_create">Mag-log in o gumawa ng account</string>
+    <string name="not_calibrated">Hindi pa na-calibrate</string>
+    <string name="cal_due_since">Dapat na-calibrate noong %1$s</string>
+    <string name="cal_last_next">Huling ginawa %1$s · susunod sa %2$s</string>
+    <string name="your_garden">Ang iyong taniman</string>
+    <string name="garden_name">Pangalan ng taniman</string>
+    <string name="garden_name_hint">hal. Back garden</string>
+    <string name="town_or_barangay">Bayan o barangay</string>
+    <string name="save">I-save</string>
+
+    <!-- Calibration (12) -->
+    <string name="cal_solution_1">Solution 1</string>
+    <string name="cal_solution_2">Solution 2</string>
+    <string name="cal_solution">Solution</string>
+    <string name="cal_dip_ph7">Ilubog ang probe sa pH 7.0</string>
+    <string name="cal_dip_ph7_body">Ilubog ang dalawang prong sa pH 7.0 na solution at huwag galawin ang probe.</string>
+    <string name="cal_dip_ph4">Banlawan, saka ilubog sa pH 4.0</string>
+    <string name="cal_dip_ph4_body">Banlawan ang mga prong sa malinis na tubig, patuyuin, saka ilubog sa pH 4.0 na solution.</string>
+    <string name="cal_dip_ec">Ilubog sa %1$d µS/cm na solution</string>
+    <string name="cal_dip_ec_body">Ilubog nang buo ang dalawang prong sa conductivity standard at huwag galawin ang probe.</string>
+    <string name="calibrate_ph_short">I-calibrate ang pH</string>
+    <string name="step_n_of_m">Hakbang %1$d sa %2$d</string>
+    <string name="cal_get_ready">Maghanda</string>
+    <string name="cal_rinse_title">Banlawan at patuyuin ang probe</string>
+    <string name="cal_rinse_body">Banlawan ang dalawang prong sa malinis na tubig at patuyuin gamit ang malambot na tela.</string>
+    <string name="done">Tapos na</string>
+    <string name="cal_looks_good">Maayos ang calibration</string>
+    <string name="cal_didnt_look_right">Mukhang may mali</string>
+    <string name="probe_not_connected">Hindi nakakonekta ang probe</string>
+    <string name="cal_plug_in">Isaksak ang probe sa iyong phone para magpatuloy.</string>
+    <string name="connect_probe">Ikonekta ang probe</string>
+    <string name="cal_factory">Ibalik sa factory na reading</string>
+    <string name="cal_record">Itala ang %1$s</string>
+    <string name="cal_waiting">Hinihintay ang steady na reading…</string>
+    <string name="cal_save">I-save ang calibration</string>
+    <string name="start_over">Magsimula ulit</string>
+    <string name="cal_need_ph">Kakailanganin mo ng pH 7.0 at pH 4.0 na calibration solution at malinis na tubig.</string>
+    <string name="cal_need_ec">Kakailanganin mo ng %1$d µS/cm na conductivity standard at malinis na tubig.</string>
+    <string name="cal_leave_in">Iwan ang probe hanggang tumigil sa pagbabago ang reading. Kadalasan ay wala pang isang minuto.</string>
+    <string name="cal_recalibrate">Mag-calibrate ulit tuwing %1$d buwan, o kapag mukhang mali na ang mga reading.</string>
+    <string name="cal_nothing_changed">Walang binago. Ginagamit pa rin ng iyong mga reading ang dating setting.</string>
+    <string name="cal_result_ph">%1$s ang nabasa ng probe sa pH 7.0 at %2$s sa pH 4.0. Mula ngayon, itatama ito ng app, kaya ang reading na 6.5 ay lalabas bilang %3$s.</string>
+    <string name="cal_result_ec">%1$d µS/cm ang nabasa ng probe sa %2$d µS/cm na solution. Mula ngayon, itatama ito ng app, kaya ang reading na 1.00 mS/cm ay lalabas bilang %3$s.</string>
+    <string name="probe_reads">Nababasa ng probe</string>
+    <string name="starting">Nagsisimula…</string>
+    <string name="steady">Steady</string>
+    <string name="settling">Nagse-settle…</string>
+
+    <!-- Notifications (15) -->
+    <string name="notifications">Mga notification</string>
+    <string name="no_new_notifs">Walang bagong notification</string>
+    <string name="n_new">%1$d bago</string>
+    <string name="mark_all_read">Markahang nabasa lahat</string>
+    <string name="all_caught_up">Wala ka nang hindi nababasa</string>
+    <string name="notifs_empty_body">Dito lalabas ang mga paalala sa muling pag-test, mga plot na kailangang alagaan, lingguhang buod at paalala sa calibration.</string>
+    <string name="new_label">Bago</string>
+    <string name="earlier">Mas maaga</string>
+
+    <!-- Offline and sync (14) -->
+    <string name="sync">Sync</string>
+    <string name="youre_online">Online ka</string>
+    <string name="youre_offline">Offline ka</string>
+    <string name="offline_body">Walang signal dito. Naka-save ang mga reading sa phone na ito at kusang magsi-sync.</string>
+    <string name="online_all_backed">Naka-back up na sa iyong account ang lahat ng nasa phone na ito.</string>
+    <string name="online_will_sync">Kusang magsi-sync ang mga reading na ito maya-maya, o i-sync na ngayon.</string>
+    <string name="all_readings_synced">Naka-sync ang lahat ng reading</string>
+    <plurals name="readings_waiting">
+        <item quantity="one">%1$d reading ang hindi pa na-sync</item>
+        <item quantity="other">%1$d na reading ang hindi pa na-sync</item>
+    </plurals>
+    <string name="on_phone">Nasa phone</string>
+    <string name="and_n_more">at %1$d pa</string>
+    <string name="works_without_signal">Gumagana kahit walang signal</string>
+    <string name="offline_b1">Pagkuha ng reading gamit ang probe</string>
+    <string name="offline_b2">Resulta at payo para sa bawat plot</string>
+    <string name="offline_b3">Maghihintay ang pag-back up sa iyong account hanggang mag-online ka ulit</string>
+    <string name="syncing">Nagsi-sync…</string>
+    <string name="sync_now">I-sync ngayon</string>
+    <string name="try_sync_now">Subukang i-sync ngayon</string>
+    <string name="take_another">Kumuha ng isa pang reading</string>
+
+    <!-- Welcome, log in, sign up (0, 0a, 0b) -->
+    <string name="welcome_title">Kilalanin ang lupa\nbago magtanim.</string>
+    <string name="welcome_body">Isaksak ang probe at makukuha mo ang halumigmig, pH at sustansya sa loob ng isang minuto, saka subaybayan ang bawat bed sa paglipas ng panahon.</string>
+    <string name="welcome_f1">7 reading sa isang test</string>
+    <string name="welcome_f2">Bawat test ay naka-pin kung saan mo ito kinuha</string>
+    <string name="welcome_f3">Malinaw na susunod na hakbang para sa bawat bed</string>
+    <string name="get_started">Magsimula</string>
+    <string name="have_account">May account na ako</string>
+    <string name="hero_soil_health">Kalusugan ng lupa 82</string>
+    <string name="welcome_back">Maligayang pagbabalik</string>
+    <string name="login_sub">Mag-log in para ma-back up ang iyong mga plot at soil reading.</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="your_password">Ang iyong password</string>
+    <string name="keep_logged_in">Manatiling naka-log in</string>
+    <string name="logging_in">Nagla-log in…</string>
+    <string name="log_in">Mag-log in</string>
+    <string name="use_without_account">Gamitin nang walang account</string>
+    <string name="new_to_linang">Bago sa Linang?</string>
+    <string name="create_an_account">Gumawa ng account</string>
+    <string name="create_your_account">Gumawa ng iyong account</string>
+    <string name="signup_sub">I-back up ang mga reading ng bawat bed at tingnan ang mga ito sa kahit anong device.</string>
+    <string name="name">Pangalan</string>
+    <string name="your_name">Ang iyong pangalan</string>
+    <string name="create_password">Gumawa ng password</string>
+    <string name="password_rule">Hindi bababa sa 8 character, kasama ang isang numero.</string>
+    <string name="creating_account">Ginagawa ang account…</string>
+    <string name="create_account">Gumawa ng account</string>
+    <string name="already_have_account">May account ka na?</string>
+    <string name="hide_password">Itago ang password</string>
+    <string name="show_password">Ipakita ang password</string>
+    <string name="err_wrong_login">Mali ang email o password</string>
+    <string name="err_email_taken">May account na gamit ang email na ito</string>
+
+    <!-- Sampling guide (help on the Connect screen) -->
+    <string name="guide_title">Paano kumuha ng tamang reading</string>
+    <string name="guide_sub">Ilang gawi lang para mapagkatiwalaan at maihambing mo ang mga reading sa paglipas ng panahon.</string>
+    <string name="guide_steps_title">Sa bawat reading</string>
+    <string name="guide_s1">Pumili ng karaniwang puwesto.</string>
+    <string name="guide_s1d">Lumayo sa gilid, daanan, tambak ng compost at sa bagong pinatabaan.</string>
+    <string name="guide_s2">Ibaon nang diretso ang dalawang prong nang 10–15 cm.</string>
+    <string name="guide_s2d">Alisin muna ang mulch. Dapat mamasa-masa ang lupa, hindi maputik; kung sobrang tuyo, diligan nang kaunti at maghintay ng 10 minuto.</string>
+    <string name="guide_s3">Huwag galawin hanggang tumigil ang bawat sensor.</string>
+    <string name="guide_s3d">Wala pang isang minuto ito. Kapag ginalaw ang probe, uulit ang pag-settle ng mga reading.</string>
+    <string name="guide_s4">Punasan nang malinis ang mga prong.</string>
+    <string name="guide_s4d">Nakaaapekto sa susunod na reading ang lupang naiwan sa prong mula sa ibang bed.</string>
+    <string name="guide_bed_title">Saan magte-test sa isang bed</string>
+    <string name="guide_bed_body">Sa malaking bed, mag-test sa 3 hanggang 5 puwesto nang pa-zigzag at i-save ang bawat isa sa iisang plot. Ginagamit ng trend ng plot ang bawat reading.</string>
+    <string name="guide_depth_title">Gaano kalalim</string>
+    <string name="guide_d1">Letsugas, herbs</string>
+    <string name="guide_d1v">10 cm</string>
+    <string name="guide_d2">Kamatis, sili</string>
+    <string name="guide_d2v">15 cm</string>
+    <string name="guide_d3">Sitrus at mga puno</string>
+    <string name="guide_d3v">Maghukay ng 30 cm at ibaon ang mga prong sa gilid ng butas</string>
+    <string name="guide_when_title">Kailan magte-test</string>
+    <string name="guide_w1">Bago magtanim</string>
+    <string name="guide_w1v">2–4 na linggo bago, para may oras na ayusin ang lupa</string>
+    <string name="guide_w2">Pagkatapos ng lunas</string>
+    <string name="guide_w2v">Kapag sinabi ng mga hakbang sa resulta ng plot na mag-test muli</string>
+    <string name="guide_w3">Parehong oras ng araw</string>
+    <string name="guide_w3v">Mas magandang ihambing ang reading sa umaga sa kapwa reading sa umaga</string>
+    <string name="guide_w4">Maghintay ng isa o dalawang araw</string>
+    <string name="guide_w4v">Pagkatapos magpataba, ng malakas na ulan o ng malalim na pagdidilig</string>
+    <string name="guide_care_title">Alagaan ang probe</string>
+    <string name="guide_c1">Huwag itong ipilit sa mabato o matigas na lupa. Puwedeng mabaluktot o mabali ang mga prong.</string>
+    <string name="guide_c2">Banlawan at patuyuin ito pagkatapos gamitin.</string>
+    <string name="guide_c3">I-calibrate ang pH at conductivity tuwing %1$d buwan.</string>
+    <string name="guide_calibrate">I-calibrate ang pH ngayon</string>
+
+    <!-- Forgot password (13) -->
+    <string name="api_lang">fil</string>
+    <string name="forgot_password_q">Nakalimutan ang password?</string>
+    <string name="forgot_title">Nakalimutan ang iyong password?</string>
+    <string name="forgot_sub">Ilagay ang email na ginamit mo sa pag-sign up. Magpapadala kami ng 6-digit na code.</string>
+    <string name="send_code">Ipadala ang code</string>
+    <string name="sending">Ipinapadala…</string>
+    <string name="remember_it_now">Naaalala ko na</string>
+    <string name="check_email_title">Tingnan ang iyong email</string>
+    <string name="check_email_sub">Kung may Linang account ang %1$s, pinadalhan namin ito ng 6-digit na code. Mag-e-expire ito pagkalipas ng 15 minuto.</string>
+    <string name="code">Code</string>
+    <string name="new_password">Bagong password</string>
+    <string name="set_new_password">Itakda ang bagong password</string>
+    <string name="saving_password">Sine-save…</string>
+    <string name="resend_code">Magpadala ng bagong code</string>
+    <string name="resend_in">Magpadala ng bagong code sa loob ng %1$d s</string>
+    <string name="code_resent">Naipadala ang bagong code</string>
+    <string name="no_email_hint">Walang email? Tingnan ang spam folder, o bumalik at suriin ang address.</string>
+    <string name="snack_password_changed">Napalitan ang password. Naka-log in ka na.</string>
+    <string name="err_too_many_codes">Masyadong maraming request. Maghintay ng ilang minuto at subukan ulit.</string>
+    <string name="err_email_failed">Hindi maipadala ang email. Subukan ulit pagkalipas ng isang minuto.</string>
+    <string name="err_reset_unavailable">Hindi available ang pag-reset ng password ngayon.</string>
+    <string name="err_code_wrong">Mali o expired na ang code na iyan.</string>
+    <string name="err_too_many_tries">Masyadong maraming subok. Maghintay ng isang minuto at subukan ulit.</string>
+
+    <!-- Sign-in link (0a) -->
+    <string name="or">o</string>
+    <string name="email_sign_in_link">I-email sa akin ang sign-in link</string>
+    <string name="link_title">Mag-sign in gamit ang email</string>
+    <string name="link_sub">Ilagay ang email ng iyong account. Magpapadala kami ng link na magsa-sign in sa iyo, at isang 6-digit na code.</string>
+    <string name="send_link">Ipadala ang link</string>
+    <string name="use_password_instead">Gamitin na lang ang password ko</string>
+    <string name="link_check_sub">Kung may Linang account ang %1$s, pinadalhan namin ito ng sign-in link. I-tap ang link sa phone na ito, o ilagay ang code mula sa email.</string>
+    <string name="sign_in">Mag-sign in</string>
+    <string name="signing_in">Nagsa-sign in…</string>
+    <string name="err_link_wrong">Mali o expired na ang link o code na iyan. Humingi ng bago.</string>
+    <string name="err_link_unavailable">Hindi available ang sign-in link ngayon.</string>
+
+    <!-- Delete my account -->
+    <string name="delete_my_account">Burahin ang aking account</string>
+    <string name="delete_account_title">Burahin ang iyong account?</string>
+    <string name="delete_account_body">Permanenteng mabubura ang iyong Linang account at lahat ng reading na naka-back up dito. Hindi na ito maibabalik.</string>
+    <string name="delete_account_what">Ano ang mabubura</string>
+    <string name="delete_account_w1">Ang iyong account: pangalan, email at password</string>
+    <string name="delete_account_w2">Lahat ng reading na naka-back up sa iyong account</string>
+    <string name="delete_account_keep">Mananatili ang iyong mga plot at reading sa phone na ito. Lagyan ng tsek ang kahon para burahin din ang mga reading.</string>
+    <string name="delete_account_local">Burahin din ang mga reading sa phone na ito</string>
+    <string name="delete_account_password">Ilagay ang iyong password para kumpirmahin</string>
+    <string name="deleting">Binubura…</string>
+    <string name="err_wrong_password">Mali ang password. Walang nabura.</string>
+    <string name="err_delete_failed">Hindi mabura ang iyong account (error %1$d). Subukan ulit mamaya.</string>
+    <string name="snack_account_deleted">Nabura na ang iyong account.</string>
+    <string name="snack_account_deleted_local">Nabura na ang iyong account at ang mga reading sa phone na ito.</string>
+
+    <!-- PDF report -->
+    <string name="pdf_title">Ulat sa lupa</string>
+    <string name="pdf_subject">Ulat sa lupa – %1$s</string>
+    <string name="pdf_tested">Na-test %1$s</string>
+    <string name="pdf_location">Lokasyon</string>
+    <string name="pdf_probe">Probe</string>
+    <string name="pdf_calibration">Calibration</string>
+    <string name="pdf_cal_value">pH %1$s · conductivity %2$s</string>
+    <string name="pdf_cal_none">hindi pa na-calibrate</string>
+    <string name="pdf_col_reading">Reading</string>
+    <string name="pdf_col_value">Value</string>
+    <string name="pdf_col_target">Target</string>
+    <string name="pdf_col_status">Kalagayan</string>
+    <string name="pdf_what_to_do">Ano ang gagawin</string>
+    <string name="pdf_also_check">Tingnan din</string>
+    <string name="pdf_disclaimer">Galing sa handheld soil probe ang mga reading at gabay lamang ang mga ito, hindi pagsusuri ng laboratoryo.</string>
+    <string name="pdf_footer">Ginawa gamit ang Linang · %1$s</string>
+    <string name="pdf_page">Pahina %1$d sa %2$d</string>
+</resources>

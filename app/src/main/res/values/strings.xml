@@ -1,0 +1,798 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Every string here also exists in values-fil/strings.xml (and the other way round). Change both together. -->
+<resources>
+
+    <!-- App -->
+    <string name="app_name">Linang</string>
+    <string name="backup_subject">Linang backup – %1$s</string>
+
+    <!-- Sensors -->
+    <string name="sensor_moisture">Moisture</string>
+    <string name="sensor_temperature">Temperature</string>
+    <string name="sensor_ec">Conductivity (EC)</string>
+    <string name="sensor_ec_short">Conductivity</string>
+    <string name="sensor_nitrogen">Nitrogen (N)</string>
+    <string name="sensor_nitrogen_short">Nitrogen</string>
+    <string name="sensor_phosphorus">Phosphorus (P)</string>
+    <string name="sensor_phosphorus_short">Phosphorus</string>
+    <string name="sensor_potassium">Potassium (K)</string>
+    <string name="sensor_potassium_short">Potassium</string>
+
+    <!-- Crops -->
+    <string name="crop_general">General</string>
+    <string name="crop_general_singular">General</string>
+    <string name="crop_tomatoes">Tomatoes</string>
+    <string name="crop_tomatoes_singular">Tomato</string>
+    <string name="crop_peppers">Peppers</string>
+    <string name="crop_peppers_singular">Pepper</string>
+    <string name="crop_lettuce">Lettuce</string>
+    <string name="crop_lettuce_singular">Lettuce</string>
+    <string name="crop_herbs">Mixed herbs</string>
+    <string name="crop_herbs_singular">Herb</string>
+    <string name="crop_citrus">Citrus</string>
+    <string name="crop_citrus_singular">Citrus</string>
+
+    <!-- Status and grade -->
+    <string name="status_optimal">Optimal</string>
+    <string name="status_low">Low</string>
+    <string name="status_high">High</string>
+    <string name="grade_good">Good</string>
+    <string name="grade_fair">Fair</string>
+    <string name="grade_needs_care">Needs care</string>
+
+    <!-- Headlines -->
+    <string name="headline_all_in_range">All in range</string>
+    <string name="headline_ph_acidic">pH too acidic</string>
+    <string name="headline_ph_alkaline">pH too alkaline</string>
+    <string name="headline_low">%1$s low</string>
+    <string name="headline_high">%1$s high</string>
+
+    <!-- Short advice (results) -->
+    <string name="advice_n_low_t">Nitrogen is low</string>
+    <string name="advice_n_low_b">Work in a nitrogen-rich fertilizer or compost, then re-test this bed in 10–14 days.</string>
+    <string name="advice_n_high_t">Nitrogen is high</string>
+    <string name="advice_n_high_b">Skip nitrogen feeding for now. Too much pushes leafy growth over flowers and fruit.</string>
+    <string name="advice_p_low_t">Phosphorus is low</string>
+    <string name="advice_p_low_b">Add bone meal or a high-phosphorus fertilizer, then re-test in 2–3 weeks.</string>
+    <string name="advice_p_high_t">Phosphorus is high</string>
+    <string name="advice_p_high_b">Hold off on phosphorus fertilizers until levels drop. Excess can lock out zinc and iron.</string>
+    <string name="advice_k_low_t">Potassium is low</string>
+    <string name="advice_k_low_b">Add potash, wood ash or a high-potassium fertilizer, then re-test in 10–14 days.</string>
+    <string name="advice_k_high_t">Potassium is high</string>
+    <string name="advice_k_high_b">Skip potassium fertilizers. Too much can block calcium and magnesium uptake.</string>
+    <string name="advice_ph_low_t">pH is too acidic</string>
+    <string name="advice_ph_low_b">Work in garden lime a little at a time, then re-test in 3–4 weeks.</string>
+    <string name="advice_ph_high_t">pH is too alkaline</string>
+    <string name="advice_ph_high_b">Add compost or elemental sulfur to bring pH down slowly, then re-test in 3–4 weeks.</string>
+    <string name="advice_m_low_t">Soil is dry</string>
+    <string name="advice_m_low_b">Water deeply and add mulch to hold the moisture in.</string>
+    <string name="advice_m_high_t">Soil is too wet</string>
+    <string name="advice_m_high_b">Ease off watering and check that the bed drains well.</string>
+    <string name="advice_t_low_t">Soil is cold</string>
+    <string name="advice_t_low_b">Too cold for most seedlings. Wait for warmer days or cover the bed.</string>
+    <string name="advice_t_high_t">Soil is hot</string>
+    <string name="advice_t_high_b">Mulch 5–10 cm deep to keep the roots cool.</string>
+    <string name="advice_ec_low_t">Few nutrients dissolved</string>
+    <string name="advice_ec_low_b">Conductivity is low. A balanced fertilizer or compost will help.</string>
+    <string name="advice_ec_high_t">Salts are building up</string>
+    <string name="advice_ec_high_b">Conductivity is high. Water deeply to flush salts below the roots.</string>
+
+    <!-- Fix guide -->
+    <string name="fix_summary_all_good">All in range — re-test in 3–4 weeks.</string>
+    <string name="fix_summary">%1$s — %2$s and %3$s.</string>
+    <string name="fix_for_crop">" for %1$s"</string>
+    <string name="fix_h_ph_low">pH %1$s is too acidic%2$s</string>
+    <string name="fix_h_ph_high">pH %1$s is too alkaline%2$s</string>
+    <string name="fix_h_m_low">Moisture %1$s is too dry%2$s</string>
+    <string name="fix_h_m_high">Moisture %1$s is too wet%2$s</string>
+    <string name="fix_h_t_low">Soil at %1$s is too cold%2$s</string>
+    <string name="fix_h_t_high">Soil at %1$s is too hot%2$s</string>
+    <string name="fix_h_low">%1$s %2$s is low%3$s</string>
+    <string name="fix_h_high">%1$s %2$s is high%3$s</string>
+    <string name="fix_ph_low_why">Below that it can’t take up nutrients well.</string>
+    <string name="fix_ph_low_why_npk">Below that it can’t take up nutrients well, even though N, P and K are all in range.</string>
+    <string name="fix_ph_low_1">Add garden lime (apog).</string>
+    <string name="fix_ph_low_1d">Work it into the top 15 cm and follow the rate on the bag.</string>
+    <string name="fix_ph_low_2">Water it in.</string>
+    <string name="fix_ph_low_2d">Lime works slowly, so give it a few weeks.</string>
+    <string name="fix_ph_low_3">Re-test in 4–6 weeks</string>
+    <string name="fix_ph_low_3d">before you plant the next batch.</string>
+    <string name="fix_ph_high_why">Above that iron and other trace nutrients get locked up.</string>
+    <string name="fix_ph_high_why_npk">Above that iron and other trace nutrients get locked up, even though N, P and K are in range.</string>
+    <string name="fix_ph_high_1">Work in compost or elemental sulfur.</string>
+    <string name="fix_ph_high_1d">Mix it into the top 15 cm; go lightly with sulfur.</string>
+    <string name="fix_ph_high_2">Stop adding lime or wood ash.</string>
+    <string name="fix_ph_high_2d">Both push pH higher.</string>
+    <string name="fix_ph_high_3">Re-test in 4–6 weeks</string>
+    <string name="fix_ph_high_3d">— pH comes down slowly.</string>
+    <string name="fix_n_low_why">Without enough nitrogen, leaves turn pale and growth slows.</string>
+    <string name="fix_n_low_1">Add compost or a nitrogen-rich fertilizer.</string>
+    <string name="fix_n_low_1d">Chicken manure or urea both work; follow the rate on the bag.</string>
+    <string name="fix_n_low_2">Water it in well.</string>
+    <string name="fix_n_low_2d">Nitrogen needs water to reach the roots.</string>
+    <string name="fix_n_low_3">Re-test in 10–14 days</string>
+    <string name="fix_n_low_3d">to see if it has come up.</string>
+    <string name="fix_n_high_why">Too much nitrogen gives leafy plants with few flowers or fruit.</string>
+    <string name="fix_n_high_1">Skip nitrogen feeding.</string>
+    <string name="fix_n_high_1d">Hold off until the next test.</string>
+    <string name="fix_n_high_2">Water deeply once or twice.</string>
+    <string name="fix_n_high_2d">This moves some excess below the roots.</string>
+    <string name="fix_n_high_3">Re-test in 2–3 weeks.</string>
+    <string name="fix_p_low_why">Low phosphorus means weak roots and poor flowering.</string>
+    <string name="fix_p_low_1">Add bone meal or rock phosphate.</string>
+    <string name="fix_p_low_1d">Mix it into the root zone rather than on top.</string>
+    <string name="fix_p_low_2">Keep pH in range.</string>
+    <string name="fix_p_low_2d">Phosphorus locks up in acidic or alkaline soil.</string>
+    <string name="fix_p_low_3">Re-test in 3–4 weeks.</string>
+    <string name="fix_p_high_why">Excess phosphorus can block zinc and iron.</string>
+    <string name="fix_p_high_1">Stop phosphorus fertilizers.</string>
+    <string name="fix_p_high_1d">Use nitrogen- or potassium-only feeds instead.</string>
+    <string name="fix_p_high_2">Add compost, not manure.</string>
+    <string name="fix_p_high_2d">Manure adds more phosphorus.</string>
+    <string name="fix_p_high_3">Re-test next season.</string>
+    <string name="fix_p_high_3d">Phosphorus drops slowly.</string>
+    <string name="fix_k_low_why">Low potassium weakens stems and makes fruit smaller and less sweet.</string>
+    <string name="fix_k_low_1">Add potash or wood ash.</string>
+    <string name="fix_k_low_1d">A thin layer of ash, or a high-K fertilizer at the bag rate.</string>
+    <string name="fix_k_low_2">Water it in.</string>
+    <string name="fix_k_low_3">Re-test in 10–14 days.</string>
+    <string name="fix_k_high_why">Too much potassium can block calcium and magnesium.</string>
+    <string name="fix_k_high_1">Stop potassium fertilizers and wood ash.</string>
+    <string name="fix_k_high_2">Water deeply.</string>
+    <string name="fix_k_high_2d">This helps move excess below the roots.</string>
+    <string name="fix_k_high_3">Re-test in 3–4 weeks.</string>
+    <string name="fix_m_low_why">Dry soil stresses roots and stops nutrients moving to them.</string>
+    <string name="fix_m_low_1">Water deeply.</string>
+    <string name="fix_m_low_1d">A long soak beats several light sprinkles.</string>
+    <string name="fix_m_low_2">Mulch the bed.</string>
+    <string name="fix_m_low_2d">5 cm of straw or dry leaves holds moisture in.</string>
+    <string name="fix_m_low_3">Re-test tomorrow</string>
+    <string name="fix_m_low_3d">once the water has spread.</string>
+    <string name="fix_m_high_why">Waterlogged roots can’t breathe and start to rot.</string>
+    <string name="fix_m_high_1">Stop watering for a few days.</string>
+    <string name="fix_m_high_2">Check the drainage.</string>
+    <string name="fix_m_high_2d">Loosen compacted soil or raise the bed if water pools.</string>
+    <string name="fix_m_high_3">Re-test in 3–4 days.</string>
+    <string name="fix_t_low_why">Cold soil slows root growth and seed sprouting.</string>
+    <string name="fix_t_low_1">Wait for warmer days</string>
+    <string name="fix_t_low_1d">before planting seedlings out.</string>
+    <string name="fix_t_low_2">Cover the bed.</string>
+    <string name="fix_t_low_2d">Clear plastic or a row cover warms the soil.</string>
+    <string name="fix_t_low_3">Re-test in a week.</string>
+    <string name="fix_t_high_why">Hot soil stresses roots and dries out fast.</string>
+    <string name="fix_t_high_1">Mulch 5–10 cm deep.</string>
+    <string name="fix_t_high_1d">It shades the soil and keeps roots cool.</string>
+    <string name="fix_t_high_2">Water early in the morning.</string>
+    <string name="fix_t_high_3">Re-test in a week.</string>
+    <string name="fix_ec_low_why">Low conductivity means few nutrients are dissolved in the soil.</string>
+    <string name="fix_ec_low_1">Add compost or a balanced fertilizer.</string>
+    <string name="fix_ec_low_1d">Follow the rate on the bag.</string>
+    <string name="fix_ec_low_2">Water it in.</string>
+    <string name="fix_ec_low_3">Re-test in 2 weeks.</string>
+    <string name="fix_ec_high_why">High conductivity means salts are building up and can burn roots.</string>
+    <string name="fix_ec_high_1">Water deeply to flush salts</string>
+    <string name="fix_ec_high_1d">below the root zone.</string>
+    <string name="fix_ec_high_2">Cut back on fertilizer</string>
+    <string name="fix_ec_high_2d">until it comes down.</string>
+    <string name="fix_ec_high_3">Re-test in 1–2 weeks.</string>
+
+    <!-- Probe check -->
+    <string name="probe_issue_dry">Soil in a garden bed is almost never completely dry.</string>
+    <string name="probe_issue_zero">Zero usually means the prongs are touching air.</string>
+    <string name="probe_issue_unsettled">The %1$s kept changing and never settled.</string>
+
+    <!-- Calibration problems -->
+    <string name="cal_err_swapped">The pH 4.0 solution read higher than pH 7.0. Check the bottles weren’t swapped.</string>
+    <string name="cal_err_span">The two solutions read %1$s pH apart. They should be about 3 apart. Fresh solution usually fixes this.</string>
+    <string name="cal_err_offset">The readings are too far from the solution values to correct safely. The probe may need cleaning or replacing.</string>
+    <string name="cal_err_ec_zero">The probe read zero. Make sure both prongs are fully in the solution.</string>
+    <string name="cal_err_ec_far">The probe read %1$d µS/cm, too far from %2$d to correct safely. Check you’re using %2$d µS/cm solution.</string>
+
+    <!-- Inbox -->
+    <string name="inbox_care_title">%1$s needs care</string>
+    <string name="inbox_care_your_soil">Your soil</string>
+    <string name="inbox_care_body">%1$s. See how to fix it.</string>
+    <string name="inbox_retest_title">Time to re-test %1$s</string>
+    <string name="inbox_retest_never">Plug in the probe and take a reading to see how it’s doing.</string>
+    <plurals name="inbox_retest_since">
+        <item quantity="one">It’s been a day since your last test.</item>
+        <item quantity="other">It’s been %1$d days since your last test.</item>
+    </plurals>
+    <string name="inbox_retest_ok">%1$s Check it’s still in good shape.</string>
+    <string name="inbox_retest_check">%1$s Check if %2$s is back in range.</string>
+    <string name="inbox_weekly_title">Weekly summary</string>
+    <string name="inbox_weekly_one">Average score %1$d for %2$s.</string>
+    <string name="inbox_weekly_many">Average score %1$d across %2$d plots. %3$s is your best bed.</string>
+    <string name="inbox_cal_title">%1$s calibration due %2$s</string>
+    <string name="inbox_cal_body_ph">Calibrating every %1$d months keeps pH readings accurate.</string>
+    <string name="inbox_cal_body_ec">Calibrating every %1$d months keeps conductivity readings accurate.</string>
+
+    <!-- Sync -->
+    <plurals name="sync_title">
+        <item quantity="one">1 reading synced</item>
+        <item quantity="other">%1$d readings synced</item>
+    </plurals>
+    <string name="sync_body_none">They’re now backed up to your account.</string>
+    <string name="sync_body_one">%1$s is now backed up to your account.</string>
+    <string name="sync_body_two">%1$s and %2$s are now backed up to your account.</string>
+    <string name="sync_body_more">%1$s, %2$s and %3$d more are now backed up to your account.</string>
+    <string name="api_not_set_up">Syncing isn’t set up in this version of the app</string>
+    <string name="api_error">Something went wrong (error %1$d)</string>
+    <string name="api_no_connection">No connection</string>
+
+    <!-- Reminders -->
+    <string name="reminder_channel">Re-test reminders</string>
+    <string name="reminder_text">Plug in the probe and take a reading to see if it’s improved.</string>
+
+    <!-- Dates -->
+    <string name="date_today_time">Today, %1$s</string>
+    <string name="date_yesterday_time">Yesterday, %1$s</string>
+    <string name="date_day_time">%1$s, %2$s</string>
+    <string name="date_today_lower">today, %1$s</string>
+    <string name="date_yesterday_lower">yesterday</string>
+    <string name="date_yesterday">Yesterday</string>
+
+    <!-- Snackbars and errors -->
+    <string name="snack_signed_in">Signed in as %1$s</string>
+    <string name="err_cant_reach">Can’t reach Linang right now. Check your signal and try again.</string>
+    <string name="snack_logged_out">Logged out. Your readings stay on this phone.</string>
+    <plurals name="snack_synced">
+        <item quantity="one">1 reading synced</item>
+        <item quantity="other">%1$d readings synced</item>
+    </plurals>
+    <string name="snack_all_synced">Everything’s already synced</string>
+    <string name="snack_sign_in_to_back_up">Sign in to back up your readings</string>
+    <string name="snack_still_offline">Still no signal. Your readings are safe on this phone.</string>
+    <string name="snack_sync_failed">Couldn’t sync: %1$s</string>
+    <string name="err_no_sensor">No soil sensor found. Plug in the USB device.</string>
+    <string name="err_usb_denied">USB permission denied</string>
+    <string name="err_usb_required">USB permission required</string>
+    <string name="err_cant_open">Could not open device</string>
+    <string name="snack_reading_deleted">Reading deleted</string>
+    <string name="snack_all_deleted">All readings deleted</string>
+    <string name="snack_plot_added">Added %1$s</string>
+    <string name="snack_remind_on">We’ll remind you to re-test %1$s on %2$s</string>
+    <string name="snack_reminder_cancelled">Reminder cancelled</string>
+    <string name="snack_saved_to">Saved to %1$s</string>
+    <string name="snack_history">History</string>
+    <string name="snack_ph_calibrated">pH sensor calibrated</string>
+    <string name="snack_ec_calibrated">Conductivity calibrated</string>
+    <string name="snack_factory_ph">Back to factory pH readings</string>
+    <string name="snack_factory_ec">Back to factory conductivity readings</string>
+    <plurals name="snack_restored">
+        <item quantity="one">Restored 1 reading</item>
+        <item quantity="other">Restored %1$d readings</item>
+    </plurals>
+    <plurals name="snack_backup_created">
+        <item quantity="one">Backup created (1 reading)</item>
+        <item quantity="other">Backup created (%1$d readings)</item>
+    </plurals>
+    <string name="chooser_save_backup">Save backup</string>
+    <string name="snack_invalid_backup">Invalid backup file</string>
+
+    <!-- Tabs and app shell -->
+    <string name="tab_measure">Measure</string>
+    <string name="tab_history">History</string>
+    <string name="tab_map">Map</string>
+    <string name="tab_plots">Plots</string>
+    <string name="tab_settings">Settings</string>
+    <string name="chooser_share_report">Share report</string>
+    <string name="chooser_export">Export readings</string>
+    <string name="snack_nothing_to_back_up">No readings to back up</string>
+    <string name="snack_nothing_to_export">No readings to export</string>
+    <string name="chart_today">Today</string>
+
+    <!-- Measure: no probe (8a) and connect (1) -->
+    <string name="noprobe_title">Plug in your probe</string>
+    <string name="noprobe_sub">We can’t find a probe on this phone’s USB-C port yet.</string>
+    <string name="noprobe_declined">USB access was declined</string>
+    <string name="noprobe_none">No probe detected</string>
+    <string name="noprobe_tip1">Push the USB-C plug all the way in at both ends.</string>
+    <string name="noprobe_tip2">Use the cable that came with the probe. Some charging cables can’t carry data.</string>
+    <string name="noprobe_tip3">On some Android phones, turn on “OTG” in Settings first.</string>
+    <string name="try_again">Try again</string>
+    <string name="noprobe_past">View past readings</string>
+    <string name="noprobe_demo">Try with a demo probe</string>
+    <string name="cd_how_to_sample">How to sample</string>
+    <string name="connect_title">Connect your probe</string>
+    <string name="connect_sub">Plug the soil probe into your phone’s USB-C port. We’ll detect it automatically.</string>
+    <string name="probe_connected">Probe connected</string>
+    <string name="probe_demo_badge">DEMO</string>
+    <string name="meta_model">Model</string>
+    <string name="meta_soil_probe">Soil probe</string>
+    <string name="meta_location">Location</string>
+    <string name="meta_gps_fixed">GPS fixed</string>
+    <string name="meta_no_gps">No GPS yet</string>
+    <string name="measuring_in">Measuring in</string>
+    <string name="plot_crop">%1$s · %2$s</string>
+    <string name="no_plot_general">No plot · general targets</string>
+    <string name="cd_change_plot">Change plot</string>
+    <string name="start_reading">Start reading</string>
+    <string name="picker_title">Where are you measuring?</string>
+    <string name="no_plot">No plot</string>
+    <string name="picker_no_plot_sub">Judge against general targets; save to History only</string>
+    <string name="add_a_plot">Add a plot</string>
+    <string name="cd_selected">Selected</string>
+
+    <!-- Live reading (2, 8b, 8c) -->
+    <string name="live_reading_soil">Reading soil</string>
+    <string name="live_paused_title">Reading paused</string>
+    <string name="live_check_title">Check the probe</string>
+    <string name="live_instructions">Push both prongs 10–15 cm into the soil and keep the probe still until every sensor settles.</string>
+    <string name="view_results">View results</string>
+    <string name="read_again">Read again</string>
+    <string name="live_hold_still">Hold still — this takes about 10 seconds.</string>
+    <string name="live_disconnected_at">Probe disconnected at %1$d%%</string>
+    <string name="live_disconnected_body">Plug it back in. We’ll start the reading again so every value comes from the same test.</string>
+    <string name="live_start_again">Start again</string>
+    <string name="live_plugged_start_again">It’s plugged in, start again</string>
+    <string name="live_cancel">Cancel reading</string>
+    <string name="live_bad_title">These readings don’t look right</string>
+    <string name="live_bad_body">The probe may not be in the soil. We haven’t saved this test.</string>
+    <string name="try_this">Try this</string>
+    <string name="live_try1">Push both prongs 10–15 cm into the soil.</string>
+    <string name="live_try2">Very dry soil? Water a little and wait 10 minutes.</string>
+    <string name="live_try3">Wipe the prongs clean, then keep the probe completely still.</string>
+    <string name="cd_close">Close</string>
+    <string name="probe_disconnected">Probe disconnected</string>
+    <string name="live_paused">Paused</string>
+    <string name="live_complete">Reading complete</string>
+    <string name="live_reading">Reading…</string>
+    <string name="cd_settled">Settled</string>
+    <string name="live_not_read">Not read</string>
+    <string name="live_no_steady">No steady value</string>
+
+    <!-- Results (3) -->
+    <string name="cd_back">Back</string>
+    <string name="results_title">Results</string>
+    <string name="cd_share_report">Share report</string>
+    <plurals name="results_sub">
+        <item quantity="one">%1$s · %2$d sensor</item>
+        <item quantity="other">%1$s · %2$d sensors</item>
+    </plurals>
+    <string name="readings">Readings</string>
+    <string name="targets_for">Targets: %1$s</string>
+    <string name="all_in_range_title">Everything’s in range</string>
+    <string name="results_good_body">This bed is in good shape for %1$s. Re-test in 3–4 weeks or after heavy rain.</string>
+    <string name="delete_reading">Delete this reading</string>
+    <string name="delete_reading_q">Delete this reading?</string>
+    <string name="delete_reading_body">It will be removed from History, the map and the plot’s trend.</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="saving">Saving…</string>
+    <string name="save_to">Save to %1$s</string>
+    <string name="soil_health_caps">SOIL HEALTH</string>
+    <string name="score_grade">" / 100 · %1$s"</string>
+    <string name="results_in_range">%1$d of %2$d readings are in the ideal range for %3$s.</string>
+    <string name="cd_details">Details</string>
+    <string name="target_range">Target %1$s</string>
+    <string name="nutrients_npk">Nutrients (NPK)</string>
+
+    <!-- pH detail (4) -->
+    <string name="ph_most_crops">most crops</string>
+    <string name="ph_band_target">target range</string>
+    <string name="ph_band_crop">%1$s target range</string>
+    <string name="soil_ph">Soil pH</string>
+    <string name="cd_about_ph">About pH</string>
+    <string name="ph_inside">%1$s. Right inside the ideal range for %2$s (%3$s).</string>
+    <string name="ph_below">%1$s. Below the ideal range for %2$s (%3$s).</string>
+    <string name="ph_above">%1$s. Above the ideal range for %2$s (%3$s).</string>
+    <string name="ph_target">Target</string>
+    <string name="ph_crop_target">%1$s target</string>
+    <string name="history">History</string>
+    <string name="recent">Recent</string>
+    <string name="season">Season</string>
+    <string name="this_plot">this plot</string>
+    <string name="ph_only_one">Only one pH reading for %1$s so far. Shaded band = %2$s.</string>
+    <string name="ph_shaded">Shaded band = %1$s</string>
+    <string name="what_this_means">What this means</string>
+    <string name="ph_most_take_up">Most crops take up nutrients best between pH %1$s and %2$s.</string>
+    <string name="ph_crop_take_up">%1$s roots take up most nutrients best between pH %2$s and %3$s.</string>
+    <string name="ph_retest_rain">Re-test after heavy rain or fertilizing.</string>
+    <string name="got_it">Got it</string>
+    <string name="ph_about_title">About soil pH</string>
+    <string name="ph_about_body">pH shows how acidic or alkaline your soil is, from 0 to 14. 7 is neutral.\n\nEach whole step is ten times stronger, so pH 5.5 is ten times more acidic than 6.5.\n\nMost nutrients are easiest for roots to take up between about 6 and 7. Lime raises pH; sulfur and compost lower it. Both work slowly, so change it a little at a time.</string>
+    <string name="ph_strong_acid">Strongly acidic</string>
+    <string name="ph_mod_acid">Moderately acidic</string>
+    <string name="ph_slight_acid">Slightly acidic</string>
+    <string name="ph_neutral">Neutral</string>
+    <string name="ph_slight_alk">Slightly alkaline</string>
+    <string name="ph_mod_alk">Moderately alkaline</string>
+    <string name="ph_strong_alk">Strongly alkaline</string>
+    <string name="ph_first">This is the first pH reading for %1$s. Re-test in a few weeks to see a trend.</string>
+    <string name="ph_steady">pH has held steady over your last %1$d readings.</string>
+    <string name="ph_risen">pH has risen %1$s over your last %2$d readings.</string>
+    <string name="ph_dropped">pH has dropped %1$s over your last %2$d readings.</string>
+    <string name="ph_adv_stop_lime">" Stop adding lime and work in compost or sulfur."</string>
+    <string name="ph_adv_hold_lime">" Hold off on adding lime."</string>
+    <string name="ph_adv_add_lime">" Time to work in a little garden lime."</string>
+    <string name="ph_adv_easy">" Go easy on acidifying fertilizers."</string>
+    <string name="ph_scale_acid">0 · Acidic</string>
+    <string name="ph_scale_neutral">7 · Neutral</string>
+    <string name="ph_scale_alk">14 · Alkaline</string>
+    <string name="ph_trend_title">History</string>
+
+    <!-- Plots (7) and first run (9a) -->
+    <string name="plots_title">Plots</string>
+    <plurals name="plots_count">
+        <item quantity="one">%1$d plot</item>
+        <item quantity="other">%1$d plots</item>
+    </plurals>
+    <string name="recently_tested">Recently tested</string>
+    <string name="needs_care_first">Needs care first</string>
+    <plurals name="plots_need_care">
+        <item quantity="one">1 plot needs care</item>
+        <item quantity="other">%1$d plots need care</item>
+    </plurals>
+    <string name="see_on_map">See on map</string>
+    <string name="tested_when">Tested %1$s</string>
+    <string name="not_tested_yet">Not tested yet</string>
+    <string name="tap_to_test">Tap to test this plot</string>
+    <string name="retest_due">Re-test due %1$s</string>
+    <string name="no_plots_title">No plots yet</string>
+    <string name="no_plots_body">Add each bed or area you test, with its crop, so every reading is judged against the right targets.</string>
+    <string name="setup_title">Mabuhay! Let’s set up your garden.</string>
+    <string name="setup_sub">Add a plot first, so every reading knows which bed it belongs to and what crop it’s for.</string>
+    <string name="setup_step1">Add your first plot</string>
+    <string name="setup_step1_sub">Name, crop and size</string>
+    <string name="setup_step2">Plug in the probe</string>
+    <string name="setup_step2_sub">USB-C, straight into your phone</string>
+    <string name="setup_step3">Take your first reading</string>
+    <string name="setup_step3_sub">About a minute</string>
+    <string name="setup_skip">Skip for now, just take a reading</string>
+    <string name="next">Next</string>
+
+    <!-- Add a plot (9b) -->
+    <string name="step_1_of_3">Step 1 of 3</string>
+    <string name="plot_name">Plot name</string>
+    <string name="plot_name_hint">e.g. North bed</string>
+    <string name="whats_growing">What’s growing here?</string>
+    <string name="crop_other">Other</string>
+    <string name="size">Size</string>
+    <string name="optional">Optional</string>
+    <string name="unit">Unit</string>
+    <string name="location">Location</string>
+    <string name="general_targets">General targets</string>
+    <string name="targets_for_crop">Targets for %1$s</string>
+    <string name="set_by_crop">Set by crop</string>
+    <string name="n_ppm">N ppm</string>
+    <string name="save_plot_connect">Save plot and connect probe</string>
+    <string name="save_plot">Save plot</string>
+    <string name="not_pinned">Not pinned to the map</string>
+    <string name="not_pinned_sub">Readings still record where they’re taken</string>
+    <string name="finding_location">Finding where you are…</string>
+    <string name="turn_on_location">Turn on location to pin this plot</string>
+    <string name="using_location">Using where you’re standing</string>
+    <string name="refresh">Refresh</string>
+    <string name="dont_pin">Don’t pin</string>
+    <string name="pin_it">Pin it</string>
+
+    <!-- Plot results (10) -->
+    <string name="plot_not_tested_body">Take a reading here to see how the soil compares with %1$s targets.</string>
+    <string name="test_this_plot">Test this plot</string>
+    <string name="plot_good_body">This bed is in good shape for %1$s. Re-test in about 4 weeks, or after heavy rain or fertilizing.</string>
+    <string name="other_readings">Other readings</string>
+    <string name="remind_retest">Remind me to re-test</string>
+    <string name="reminder_set">Reminder set for %1$s · Cancel</string>
+    <string name="test_this_plot_now">Test this plot now</string>
+    <string name="plot_all_fine">All %1$d readings are in the ideal range for %2$s.</string>
+    <string name="plot_one_problem">%1$d of %2$d readings are fine. %3$s is the problem.</string>
+    <string name="plot_two_problems">%1$d of %2$d readings are fine. %3$s and %4$s need attention.</string>
+    <string name="plot_many_problems">%1$d of %2$d readings are fine. %3$s needs attention most.</string>
+    <string name="most_crops_best">Most crops do best at %1$s. %2$s</string>
+    <string name="crop_best">%1$s plants do best at %2$s. %3$s</string>
+    <string name="scale_acidic_4">4 · acidic</string>
+    <string name="scale_alkaline_9">9 · alkaline</string>
+    <string name="trend_falling">Falling for %1$d tests</string>
+    <string name="trend_rising">Rising for %1$d tests</string>
+    <string name="trend_last">Last %1$d tests</string>
+    <string name="how_to_fix">How to fix it</string>
+    <string name="ok">OK</string>
+
+    <!-- History (5) -->
+    <string name="all_soil_tests">all soil tests</string>
+    <string name="cd_show_on_map">Show on map</string>
+    <string name="no_tests_title">No tests yet</string>
+    <string name="no_tests_body">Every reading you save shows up here, newest first, with its score.</string>
+    <string name="take_a_reading">Take a reading</string>
+    <string name="all">All</string>
+    <string name="tests_shown">Tests shown</string>
+    <string name="avg_score">Avg. score</string>
+    <string name="last_test">Last test</string>
+    <string name="this_week">This week</string>
+    <string name="last_week">Last week</string>
+    <string name="earlier_in">Earlier in %1$s</string>
+
+    <!-- Map (6) -->
+    <string name="test_locations">Test locations</string>
+    <plurals name="tests_count">
+        <item quantity="one">%1$d test</item>
+        <item quantity="other">%1$d tests</item>
+    </plurals>
+    <string name="list_view">List view</string>
+    <string name="latest_per_plot">Latest per plot</string>
+    <string name="all_tests_n">All tests (%1$d)</string>
+    <string name="legend_good">Good 80+</string>
+    <string name="legend_fair">Fair 65–79</string>
+    <string name="cd_zoom_in">Zoom in</string>
+    <string name="cd_zoom_out">Zoom out</string>
+    <string name="cd_show_all">Show all tests</string>
+    <string name="osm_credit">© OpenStreetMap contributors</string>
+    <string name="score">Score</string>
+    <string name="test_here">Test here</string>
+    <string name="temp_short">Temp</string>
+    <string name="map_empty_title">No tests on the map yet</string>
+    <string name="map_empty_loc">Each reading is pinned where you take it. Save a reading and it will show up here.</string>
+    <string name="map_empty_noloc">Each reading is pinned where you take it. Turn on location so your readings can be placed on the map.</string>
+    <string name="map_view_results">View results</string>
+
+    <!-- Settings (11) -->
+    <string name="settings_title">Settings</string>
+    <string name="probe">Probe</string>
+    <string name="not_connected">Not connected</string>
+    <string name="demo_probe">Demo probe</string>
+    <string name="connected_usb">Connected · USB-C</string>
+    <string name="simulated">Simulated</string>
+    <string name="connect">Connect</string>
+    <string name="calibrate_ph">Calibrate pH sensor</string>
+    <string name="calibrate_ec">Calibrate conductivity</string>
+    <string name="garden_and_units">Garden and units</string>
+    <string name="add_a_name">Add a name</string>
+    <string name="garden">Garden</string>
+    <string name="temperature">Temperature</string>
+    <string name="theme">Theme</string>
+    <string name="auto">Auto</string>
+    <string name="light">Light</string>
+    <string name="dark">Dark</string>
+    <string name="language">Language</string>
+    <string name="alerts_and_sync">Alerts and sync</string>
+    <string name="retest_reminders">Re-test reminders</string>
+    <string name="notifs_off">Notifications are off for this app in Android settings</string>
+    <string name="retest_reminders_sub">When a plot is due for another test</string>
+    <string name="see_all_notifs">See all notifications</string>
+    <string name="waiting_to_sync">Readings waiting to sync</string>
+    <string name="your_readings">Your readings</string>
+    <string name="back_up">Back up readings</string>
+    <string name="back_up_sub">Save a copy to a file or another app</string>
+    <string name="export_csv">Export as a spreadsheet</string>
+    <string name="export_csv_sub">CSV file for Excel or Google Sheets</string>
+    <string name="restore">Restore from a backup</string>
+    <string name="restore_sub">Add readings from a backup file</string>
+    <string name="delete_all">Delete all readings</string>
+    <plurals name="readings_on_phone">
+        <item quantity="one">%1$d reading on this phone</item>
+        <item quantity="other">%1$d readings on this phone</item>
+    </plurals>
+    <string name="log_out">Log out</string>
+    <string name="version">Linang · version %1$s</string>
+    <string name="log_out_q">Log out?</string>
+    <string name="log_out_body">Your plots and readings stay on this phone. New readings won’t be backed up until you log in again.</string>
+    <string name="delete_all_q">Delete all readings?</string>
+    <string name="delete_all_body">This permanently deletes all %1$d readings from this phone. Your plots stay. Back up first if you might want them later.</string>
+    <string name="delete_all_btn">Delete all</string>
+    <string name="your_account">Your account</string>
+    <string name="back_up_your_readings">Back up your readings</string>
+    <string name="log_in_or_create">Log in or create an account</string>
+    <string name="not_calibrated">Not calibrated yet</string>
+    <string name="cal_due_since">Due since %1$s</string>
+    <string name="cal_last_next">Last done %1$s · next due %2$s</string>
+    <string name="your_garden">Your garden</string>
+    <string name="garden_name">Garden name</string>
+    <string name="garden_name_hint">e.g. Back garden</string>
+    <string name="town_or_barangay">Town or barangay</string>
+    <string name="save">Save</string>
+
+    <!-- Calibration (12) -->
+    <string name="cal_solution_1">Solution 1</string>
+    <string name="cal_solution_2">Solution 2</string>
+    <string name="cal_solution">Solution</string>
+    <string name="cal_dip_ph7">Dip the probe in pH 7.0</string>
+    <string name="cal_dip_ph7_body">Put both prongs in the pH 7.0 solution and hold the probe still.</string>
+    <string name="cal_dip_ph4">Rinse, then dip in pH 4.0</string>
+    <string name="cal_dip_ph4_body">Rinse the prongs in clean water, pat them dry, then put them in the pH 4.0 solution.</string>
+    <string name="cal_dip_ec">Dip in %1$d µS/cm solution</string>
+    <string name="cal_dip_ec_body">Put both prongs fully in the conductivity standard and hold the probe still.</string>
+    <string name="calibrate_ph_short">Calibrate pH</string>
+    <string name="step_n_of_m">Step %1$d of %2$d</string>
+    <string name="cal_get_ready">Get ready</string>
+    <string name="cal_rinse_title">Rinse and dry the probe</string>
+    <string name="cal_rinse_body">Rinse both prongs in clean water and pat them dry with a soft cloth.</string>
+    <string name="done">Done</string>
+    <string name="cal_looks_good">Calibration looks good</string>
+    <string name="cal_didnt_look_right">That didn’t look right</string>
+    <string name="probe_not_connected">Probe not connected</string>
+    <string name="cal_plug_in">Plug the probe into your phone to continue.</string>
+    <string name="connect_probe">Connect probe</string>
+    <string name="cal_factory">Go back to factory readings</string>
+    <string name="cal_record">Record %1$s</string>
+    <string name="cal_waiting">Waiting for a steady reading…</string>
+    <string name="cal_save">Save calibration</string>
+    <string name="start_over">Start over</string>
+    <string name="cal_need_ph">You’ll need pH 7.0 and pH 4.0 calibration solutions and some clean water.</string>
+    <string name="cal_need_ec">You’ll need %1$d µS/cm conductivity standard and some clean water.</string>
+    <string name="cal_leave_in">Leave the probe in until the reading stops changing. It usually takes under a minute.</string>
+    <string name="cal_recalibrate">Recalibrate every %1$d months, or if readings start to look off.</string>
+    <string name="cal_nothing_changed">Nothing has been changed. Your readings still use the previous settings.</string>
+    <string name="cal_result_ph">The probe read %1$s in pH 7.0 and %2$s in pH 4.0. From now on the app corrects for this, so a reading of 6.5 will show as %3$s.</string>
+    <string name="cal_result_ec">The probe read %1$d µS/cm in %2$d µS/cm solution. From now on the app corrects for this, so a reading of 1.00 mS/cm will show as %3$s.</string>
+    <string name="probe_reads">Probe reads</string>
+    <string name="starting">Starting…</string>
+    <string name="steady">Steady</string>
+    <string name="settling">Settling…</string>
+
+    <!-- Notifications (15) -->
+    <string name="notifications">Notifications</string>
+    <string name="no_new_notifs">No new notifications</string>
+    <string name="n_new">%1$d new</string>
+    <string name="mark_all_read">Mark all as read</string>
+    <string name="all_caught_up">You’re all caught up</string>
+    <string name="notifs_empty_body">Re-test reminders, plots that need care, weekly summaries and calibration reminders show up here.</string>
+    <string name="new_label">New</string>
+    <string name="earlier">Earlier</string>
+
+    <!-- Offline and sync (14) -->
+    <string name="sync">Sync</string>
+    <string name="youre_online">You’re online</string>
+    <string name="youre_offline">You’re offline</string>
+    <string name="offline_body">No signal here. Readings are saved on this phone and will sync on their own.</string>
+    <string name="online_all_backed">Everything on this phone is backed up to your account.</string>
+    <string name="online_will_sync">These readings will sync on their own in a moment, or sync them now.</string>
+    <string name="all_readings_synced">All readings synced</string>
+    <plurals name="readings_waiting">
+        <item quantity="one">%1$d reading waiting to sync</item>
+        <item quantity="other">%1$d readings waiting to sync</item>
+    </plurals>
+    <string name="on_phone">On phone</string>
+    <string name="and_n_more">and %1$d more</string>
+    <string name="works_without_signal">Works without signal</string>
+    <string name="offline_b1">Taking readings with the probe</string>
+    <string name="offline_b2">Results and suggestions for each plot</string>
+    <string name="offline_b3">Backing up to your account waits until you’re back online</string>
+    <string name="syncing">Syncing…</string>
+    <string name="sync_now">Sync now</string>
+    <string name="try_sync_now">Try to sync now</string>
+    <string name="take_another">Take another reading</string>
+
+    <!-- Welcome, log in, sign up (0, 0a, 0b) -->
+    <string name="welcome_title">Know your soil\nbefore you plant.</string>
+    <string name="welcome_body">Plug in the probe and get moisture, pH and nutrients in under a minute, then track every bed over time.</string>
+    <string name="welcome_f1">7 readings from one test</string>
+    <string name="welcome_f2">Every test pinned to where you took it</string>
+    <string name="welcome_f3">Clear next steps for each bed</string>
+    <string name="get_started">Get started</string>
+    <string name="have_account">I already have an account</string>
+    <string name="hero_soil_health">Soil health 82</string>
+    <string name="welcome_back">Welcome back</string>
+    <string name="login_sub">Log in to back up your plots and soil readings.</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="your_password">Your password</string>
+    <string name="keep_logged_in">Keep me logged in</string>
+    <string name="logging_in">Logging in…</string>
+    <string name="log_in">Log in</string>
+    <string name="use_without_account">Use without an account</string>
+    <string name="new_to_linang">New to Linang?</string>
+    <string name="create_an_account">Create an account</string>
+    <string name="create_your_account">Create your account</string>
+    <string name="signup_sub">Back up readings for every bed and see them on any device.</string>
+    <string name="name">Name</string>
+    <string name="your_name">Your name</string>
+    <string name="create_password">Create a password</string>
+    <string name="password_rule">At least 8 characters, including a number.</string>
+    <string name="creating_account">Creating account…</string>
+    <string name="create_account">Create account</string>
+    <string name="already_have_account">Already have an account?</string>
+    <string name="hide_password">Hide password</string>
+    <string name="show_password">Show password</string>
+    <string name="err_wrong_login">Invalid email or password</string>
+    <string name="err_email_taken">An account with this email already exists</string>
+
+    <!-- Sampling guide (help on the Connect screen) -->
+    <string name="guide_title">How to take a good reading</string>
+    <string name="guide_sub">A few habits give you readings you can trust and compare over time.</string>
+    <string name="guide_steps_title">Each reading</string>
+    <string name="guide_s1">Pick a typical spot.</string>
+    <string name="guide_s1d">Stay away from edges, paths, compost piles and anywhere you just fertilized.</string>
+    <string name="guide_s2">Push both prongs 10–15 cm straight in.</string>
+    <string name="guide_s2d">Move mulch aside first. The soil should be moist, not muddy; if it’s very dry, water lightly and wait 10 minutes.</string>
+    <string name="guide_s3">Hold still until every sensor settles.</string>
+    <string name="guide_s3d">It takes under a minute. Moving the probe makes the readings start settling again.</string>
+    <string name="guide_s4">Wipe the prongs clean.</string>
+    <string name="guide_s4d">Soil left on the prongs from one bed affects the next reading.</string>
+    <string name="guide_bed_title">Where to test in a bed</string>
+    <string name="guide_bed_body">In a big bed, test 3 to 5 spots in a zigzag and save each to the same plot. The plot’s trend uses every reading.</string>
+    <string name="guide_depth_title">How deep</string>
+    <string name="guide_d1">Lettuce, herbs</string>
+    <string name="guide_d1v">10 cm</string>
+    <string name="guide_d2">Tomatoes, peppers</string>
+    <string name="guide_d2v">15 cm</string>
+    <string name="guide_d3">Citrus and trees</string>
+    <string name="guide_d3v">Dig to 30 cm and push the prongs into the side of the hole</string>
+    <string name="guide_when_title">When to test</string>
+    <string name="guide_w1">Before planting</string>
+    <string name="guide_w1v">2–4 weeks ahead, so there’s time to fix the soil</string>
+    <string name="guide_w2">After a fix</string>
+    <string name="guide_w2v">When the steps on the plot’s results say to re-test</string>
+    <string name="guide_w3">Same time of day</string>
+    <string name="guide_w3v">Morning readings compare best with morning readings</string>
+    <string name="guide_w4">Wait a day or two</string>
+    <string name="guide_w4v">After fertilizing, heavy rain or a deep watering</string>
+    <string name="guide_care_title">Look after the probe</string>
+    <string name="guide_c1">Never force it into rocky or hard soil. It can bend or break the prongs.</string>
+    <string name="guide_c2">Rinse and dry it after use.</string>
+    <string name="guide_c3">Calibrate pH and conductivity every %1$d months.</string>
+    <string name="guide_calibrate">Calibrate pH now</string>
+
+    <!-- Forgot password (13) -->
+    <string name="api_lang">en</string>
+    <string name="forgot_password_q">Forgot password?</string>
+    <string name="forgot_title">Forgot your password?</string>
+    <string name="forgot_sub">Enter the email you signed up with. We’ll send a 6-digit code.</string>
+    <string name="send_code">Send code</string>
+    <string name="sending">Sending…</string>
+    <string name="remember_it_now">I remember it now</string>
+    <string name="check_email_title">Check your email</string>
+    <string name="check_email_sub">If %1$s has a Linang account, we sent it a 6-digit code. It expires in 15 minutes.</string>
+    <string name="code">Code</string>
+    <string name="new_password">New password</string>
+    <string name="set_new_password">Set new password</string>
+    <string name="saving_password">Saving…</string>
+    <string name="resend_code">Send a new code</string>
+    <string name="resend_in">Send a new code in %1$d s</string>
+    <string name="code_resent">New code sent</string>
+    <string name="no_email_hint">No email? Check your spam folder, or go back and check the address.</string>
+    <string name="snack_password_changed">Password changed. You’re logged in.</string>
+    <string name="err_too_many_codes">Too many requests. Wait a few minutes and try again.</string>
+    <string name="err_email_failed">Couldn’t send the email. Try again in a minute.</string>
+    <string name="err_reset_unavailable">Password reset isn’t available right now.</string>
+    <string name="err_code_wrong">That code is wrong or has expired.</string>
+    <string name="err_too_many_tries">Too many tries. Wait a minute and try again.</string>
+
+    <!-- Sign-in link (0a) -->
+    <string name="or">or</string>
+    <string name="email_sign_in_link">Email me a sign-in link</string>
+    <string name="link_title">Sign in with email</string>
+    <string name="link_sub">Enter your account’s email. We’ll send a link that signs you in, plus a 6-digit code.</string>
+    <string name="send_link">Send link</string>
+    <string name="use_password_instead">Use my password instead</string>
+    <string name="link_check_sub">If %1$s has a Linang account, we sent it a sign-in link. Tap the link on this phone, or enter the code from the email.</string>
+    <string name="sign_in">Sign in</string>
+    <string name="signing_in">Signing in…</string>
+    <string name="err_link_wrong">That link or code is wrong or has expired. Ask for a new one.</string>
+    <string name="err_link_unavailable">Sign-in links aren’t available right now.</string>
+
+    <!-- Delete my account -->
+    <string name="delete_my_account">Delete my account</string>
+    <string name="delete_account_title">Delete your account?</string>
+    <string name="delete_account_body">This permanently deletes your Linang account and every reading backed up to it. It can’t be undone.</string>
+    <string name="delete_account_what">What gets deleted</string>
+    <string name="delete_account_w1">Your account: name, email and password</string>
+    <string name="delete_account_w2">All readings backed up to your account</string>
+    <string name="delete_account_keep">Your plots and readings on this phone stay. Tick the box to delete the readings too.</string>
+    <string name="delete_account_local">Also delete the readings on this phone</string>
+    <string name="delete_account_password">Enter your password to confirm</string>
+    <string name="deleting">Deleting…</string>
+    <string name="err_wrong_password">Wrong password. Nothing was deleted.</string>
+    <string name="err_delete_failed">Couldn’t delete your account (error %1$d). Try again later.</string>
+    <string name="snack_account_deleted">Your account has been deleted.</string>
+    <string name="snack_account_deleted_local">Your account and the readings on this phone have been deleted.</string>
+
+    <!-- PDF report -->
+    <string name="pdf_title">Soil report</string>
+    <string name="pdf_subject">Soil report – %1$s</string>
+    <string name="pdf_tested">Tested %1$s</string>
+    <string name="pdf_location">Location</string>
+    <string name="pdf_probe">Probe</string>
+    <string name="pdf_calibration">Calibration</string>
+    <string name="pdf_cal_value">pH %1$s · conductivity %2$s</string>
+    <string name="pdf_cal_none">not calibrated</string>
+    <string name="pdf_col_reading">Reading</string>
+    <string name="pdf_col_value">Value</string>
+    <string name="pdf_col_target">Target</string>
+    <string name="pdf_col_status">Status</string>
+    <string name="pdf_what_to_do">What to do</string>
+    <string name="pdf_also_check">Also check</string>
+    <string name="pdf_disclaimer">Readings come from a handheld soil probe and are a guide, not a laboratory analysis.</string>
+    <string name="pdf_footer">Made with Linang · %1$s</string>
+    <string name="pdf_page">Page %1$d of %2$d</string>
+</resources>

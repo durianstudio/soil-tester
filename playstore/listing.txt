@@ -1,0 +1,198 @@
+========================
+PLAY STORE LISTING: LINANG
+========================
+Default language: English (United States), en-US
+Translation: Filipino (fil). Add it under Store presence > Main store listing > Manage translations.
+
+------------------------
+ENGLISH (en-US)
+------------------------
+
+APP NAME (30 chars max):
+Linang: Soil Tester
+
+SHORT DESCRIPTION (80 chars max):
+Test your garden soil with a USB-C probe: a clear score and steps to fix it.
+
+FULL DESCRIPTION (4000 chars max):
+Linang turns your Android phone and a 7-in-1 USB-C soil probe into a simple soil lab for your garden or farm. Push the probe into a bed, and in about a minute you get moisture, temperature, pH, conductivity (EC), nitrogen, phosphorus and potassium, plus a soil health score for the crop you're growing and plain-language steps to fix what's off.
+
+TEST IN ABOUT A MINUTE
+• Plug the probe into your phone's USB-C port. Linang finds it automatically.
+• Watch all seven sensors settle live, then get one clear reading.
+• Linang warns you if the readings look wrong, for example if the probe is in air instead of soil, so bad tests aren't saved.
+
+A SCORE FOR YOUR CROP
+• Every test gets a soil health score out of 100: Good, Fair or Needs care.
+• Results are judged against the crop in that bed: tomatoes, peppers, lettuce, mixed herbs, citrus, or general targets.
+• See at a glance which readings are in range, which are low, and which are high.
+
+KNOW WHAT TO DO NEXT
+• For the biggest problem in each bed, Linang explains why it matters and gives three numbered steps to fix it, like "Add garden lime (apog). Work it into the top 15 cm."
+• A pH page shows where your soil sits from acidic to alkaline, and how it has moved over recent tests.
+• Set a reminder to re-test once the fix has had time to work.
+
+TRACK EVERY PLOT
+• Set up each bed or area once, with its crop and size.
+• See every plot's latest score, which ones need care, and how each reading is trending.
+• History lists every test with its score, grouped by week and month.
+• The map pins every test where you took it, colored by score.
+
+WORKS IN THE FIELD
+• No account and no signal needed: everything is saved on your phone.
+• Calibrate the probe's pH (two-point) and conductivity readings right in the app.
+• Export to a spreadsheet (CSV), share a report, or back up and restore your readings.
+• Available in English and Filipino.
+
+OPTIONAL ACCOUNT
+• Create a free account to back up your readings. They sync automatically when you have a signal.
+• Sign in with your password or a link sent to your email.
+• Delete your account at any time from Settings.
+
+COMPATIBLE PROBES
+Works with 7-in-1 Modbus RTU soil sensors (moisture, temperature, pH, EC, N, P, K) connected over RS485-to-USB adapters with CH340, CP210x or FTDI chips. The probe plugs into your phone's USB-C port, using an OTG adapter if needed. Your phone must support USB OTG.
+
+No probe yet? Try the built-in demo probe to explore the app.
+
+CATEGORY: Tools
+TAGS: soil test, garden, farming, agriculture, pH, NPK, soil moisture, soil sensor
+
+RELEASE NOTES (500 chars max), "What's new":
+A whole new Linang:
+• Soil health score for your crop, with steps to fix problems
+• Plots with trends, history by week, and a map of every test
+• Re-test reminders and a notifications inbox
+• In-app pH and conductivity calibration
+• Optional account to back up readings, with email sign-in links
+• Now in Filipino
+
+------------------------
+FILIPINO (fil)
+------------------------
+
+APP NAME (30 chars max):
+Linang: Soil Tester
+
+SHORT DESCRIPTION (80 chars max):
+I-test ang lupa gamit ang USB-C probe: malinaw na score at paano ito aayusin.
+
+FULL DESCRIPTION:
+Ginagawang simpleng soil lab ng Linang ang iyong Android phone at isang 7-in-1 USB-C soil probe para sa iyong taniman o bukid. Ibaon ang probe sa isang bed, at sa loob ng mga isang minuto makukuha mo ang halumigmig, temperatura, pH, conductivity (EC), nitrogen, phosphorus at potassium. May kasama itong score ng kalusugan ng lupa para sa pananim mo, at madaling sundang hakbang para ayusin ang may problema.
+
+I-TEST SA LOOB NG ISANG MINUTO
+• Isaksak ang probe sa USB-C port ng iyong phone. Kusa itong makikita ng Linang.
+• Panoorin habang tumatag ang pitong sensor, saka makakuha ng isang malinaw na reading.
+• Magbababala ang Linang kung mukhang mali ang reading, halimbawa kung nasa hangin ang probe at wala sa lupa, kaya hindi nase-save ang maling test.
+
+SCORE PARA SA IYONG PANANIM
+• May score mula 100 ang bawat test: Maayos, Katamtaman o Kailangang alagaan.
+• Inihahambing ang resulta sa pananim sa bed na iyon: kamatis, sili, letsugas, halo-halong herbs, sitrus, o pangkalahatang target.
+• Makikita agad kung aling reading ang nasa tamang range, alin ang mababa, at alin ang mataas.
+
+ALAMIN ANG SUSUNOD NA GAGAWIN
+• Para sa pinakamalaking problema ng bawat bed, ipinapaliwanag ng Linang kung bakit ito mahalaga at nagbibigay ng tatlong hakbang para maayos ito, gaya ng "Maglagay ng apog (garden lime). Ihalo ito sa ibabaw na 15 cm ng lupa."
+• Ipinapakita ng pahina ng pH kung gaano kaasim o ka-alkaline ang lupa, at kung paano ito nagbago sa mga huling test.
+• Magtakda ng paalala para mag-test muli kapag tumalab na ang lunas.
+
+SUBAYBAYAN ANG BAWAT PLOT
+• I-set up nang isang beses ang bawat bed o lugar, kasama ang pananim at laki nito.
+• Makita ang pinakabagong score ng bawat plot, kung alin ang kailangang alagaan, at ang trend ng bawat reading.
+• Nakalista sa Kasaysayan ang bawat test at ang score nito, nakagrupo ayon sa linggo at buwan.
+• Naka-pin sa mapa ang bawat test kung saan mo ito kinuha, may kulay ayon sa score.
+
+GUMAGANA KAHIT NASA BUKID
+• Hindi kailangan ng account o signal: naka-save ang lahat sa iyong phone.
+• I-calibrate ang pH (two-point) at conductivity ng probe sa mismong app.
+• I-export bilang spreadsheet (CSV), magbahagi ng report, o mag-back up at magbalik ng mga reading.
+• Available sa English at Filipino.
+
+OPSYONAL NA ACCOUNT
+• Gumawa ng libreng account para ma-back up ang iyong mga reading. Kusa itong nagsi-sync kapag may signal.
+• Mag-sign in gamit ang password o ang link na ipapadala sa iyong email.
+• Burahin ang iyong account anumang oras mula sa Setting.
+
+MGA PROBE NA GUMAGANA
+Gumagana sa 7-in-1 Modbus RTU soil sensor (halumigmig, temperatura, pH, EC, N, P, K) na nakakonekta sa RS485-to-USB adapter na may CH340, CP210x o FTDI chip. Isinasaksak ang probe sa USB-C port ng phone, gamit ang OTG adapter kung kailangan. Dapat sumusuporta sa USB OTG ang iyong phone.
+
+Wala pang probe? Subukan ang demo probe sa app para makita kung paano ito gumagana.
+
+RELEASE NOTES ("Ano ang bago"):
+Bagong-bagong Linang:
+• Score ng kalusugan ng lupa para sa pananim mo, at mga hakbang para maayos ang problema
+• Mga plot na may trend, kasaysayan ayon sa linggo, at mapa ng bawat test
+• Paalala sa muling pag-test at inbox ng mga notification
+• Pag-calibrate ng pH at conductivity sa app
+• Opsyonal na account para ma-back up ang mga reading, may sign-in link sa email
+• Mayroon na sa Filipino
+
+========================
+GRAPHICS
+========================
+Made by playstore/make_store_assets.py from the raw captures in screenshots/raw/.
+• App icon (512x512): play-store-icon.png, the same Linang mark as the launcher icon.
+• Feature graphic (1024x500): feature-graphic.png (English), feature-graphic-fil.png (Filipino).
+• Phone screenshots (1080x2160, captioned): screenshots/en/01-08, screenshots/fil/01-08.
+• Old-design assets kept for reference in screenshots/old-design/ (don't upload).
+
+Screenshot order and captions:
+1. Results: "Your soil score in about a minute"
+2. Plot results (needs care): "See what each bed needs"
+3. How to fix it: "Clear steps to fix it"
+4. Live reading: "7 readings from one probe"
+5. Plots: "Track every plot over time"
+6. Map: "See where you tested"
+7. pH detail: "Understand pH at a glance"
+8. History: "Every test saved, even offline"
+
+To refresh the raw captures after UI changes: on the "SoilTester" emulator, seed the demo garden
+(5 plots in La Trinidad with a few weeks of readings), use the system UI demo mode for a clean
+status bar (clock 8:30), capture each screen at 1080x2400 in English and Filipino into
+screenshots/raw/{en,fil}/ with the file names used in make_store_assets.py, then run the script.
+The captures use the app's built-in demo probe; the Connect screen is left out because it shows
+a "DEMO" badge.
+
+========================
+STORE SETTINGS
+========================
+Category: Tools (Productivity also fits; Tools matches the earlier listing).
+Contact email: eduardodbarrete@gmail.com
+Privacy policy URL: [URL where privacy-policy.html is hosted]
+Content rating: answer the questionnaire "No" throughout. There's no violence, user-to-user
+  interaction or chat, gambling, or shared location with other users. Expect "Everyone" / PEGI 3.
+Target audience: 18+ (or 13+). Not designed for children.
+Ads: No.
+App access: all features work without an account. For reviewers, "Try with a demo probe" on the
+  Measure tab simulates a probe. If sync is enabled in the release, give reviewers a test
+  account under App content > App access.
+
+========================
+DATA SAFETY FORM (App content > Data safety)
+========================
+These answers describe a release with accounts and sync turned on. If the release keeps sync
+off (empty API_BASE_URL), the app collects and shares no data and the answer to "Does your app
+collect or share any of the required user data types?" is "No".
+
+Does your app collect or share user data? Yes
+Is all collected data encrypted in transit? Yes (requires an https:// API_BASE_URL)
+Do you provide a way for users to request that their data be deleted? Yes
+  (in the app: Settings > Delete my account; on the web: [API address]/api/auth/delete-account)
+
+Data collected (none is shared with third parties; service providers don't count as sharing):
+• Personal info > Name: collected; optional; purpose: Account management.
+• Personal info > Email address: collected; optional; purposes: Account management, App functionality
+  (password reset codes and sign-in links).
+• Location > Precise location: collected; optional; purpose: App functionality (readings are tagged
+  with where they were taken and backed up to the account).
+• App activity > Other user-generated content: collected; optional; purpose: App functionality
+  (soil readings and plot names backed up to the account).
+• Device or other IDs: collected; optional; purposes: App functionality, Account management
+  (Android ID sent with readings to tell phones apart on one account).
+
+Not collected: financial info, health, messages, photos or videos, audio, files, calendar,
+contacts, web browsing, app info and performance (no crash reporting or analytics).
+Data processed only on the device (readings without an account, plots, settings, calibration)
+doesn't need to be declared.
+
+Ephemeral processing: No. Data stored on the server is kept until the user deletes it.
+
+Account deletion URL (App content > Data deletion): [API address]/api/auth/delete-account

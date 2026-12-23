@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Linang mark: three soil lines with a growth arrow, as drawn by BrandMark in the app.
+     Kept inside the 66dp safe zone of the 108dp adaptive-icon canvas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M36.06,54.18 L71.94,54.18 M36.06,63.54 L71.94,63.54 M36.06,72.9 L71.94,72.9 M54,47.94 L54,33.9 M47.76,39.36 L54,33.9 L60.24,39.36"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="5.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>
