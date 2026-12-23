@@ -529,6 +529,8 @@
     <string name="map_empty_loc">Naka-pin ang bawat reading kung saan mo ito kinuha. Mag-save ng reading at lalabas ito rito.</string>
     <string name="map_empty_noloc">Naka-pin ang bawat reading kung saan mo ito kinuha. Buksan ang location para mailagay sa mapa ang iyong mga reading.</string>
     <string name="map_view_results">Resulta</string>
+    <string name="cd_hide_details">Itago ang detalye</string>
+    <string name="cd_show_details">Ipakita ang detalye</string>
 
     <!-- Settings (11) -->
     <string name="settings_title">Setting</string>

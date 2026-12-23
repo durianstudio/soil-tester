@@ -10,13 +10,18 @@ import android.view.MotionEvent
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material.icons.outlined.KeyboardArrowDown
+import androidx.compose.material.icons.outlined.KeyboardArrowUp
 import androidx.compose.material.icons.outlined.NearMe
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
 import androidx.compose.material.icons.outlined.Place
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -109,6 +114,9 @@ fun MapScreen(
     val items = if (allTests) allItems else latestPerPlot
 
     var selectedReadingId by rememberSaveable { mutableStateOf<Long?>(null) }
+    // Either card can be folded away to see more of the map.
+    var topCollapsed by rememberSaveable { mutableStateOf(false) }
+    var bottomCollapsed by rememberSaveable { mutableStateOf(false) }
     val selected = items.firstOrNull { it.entry.reading.id == selectedReadingId } ?: items.firstOrNull()
 
     var mapView by remember { mutableStateOf<MapView?>(null) }
@@ -147,8 +155,11 @@ fun MapScreen(
         map.post { map.scrollBy(0, (bottomPx - topPx) / 2 - pinLift) }
     }
 
-    LaunchedEffect(mapView, allTests, items.size, topPx, bottomPx) {
-        if (topPx > 0 && bottomPx > 0) mapView?.post { fit() }
+    // Fit once the cards have been measured, and again when the pins change, but not when a card is
+    // folded or unfolded: that would pull the map away from where the user has panned it.
+    val measured = topPx > 0 && bottomPx > 0
+    LaunchedEffect(mapView, allTests, items.size, measured) {
+        if (measured) mapView?.post { fit() }
     }
     DisposableEffect(Unit) { onDispose { mapView?.onDetach() } }
 
@@ -189,7 +200,10 @@ fun MapScreen(
             update = { it.invalidate() }
         )
 
-        PinLayer(items, screen, myScreen, selected?.key, onSelect = { selectedReadingId = it.entry.reading.id })
+        PinLayer(items, screen, myScreen, selected?.key, onSelect = {
+            selectedReadingId = it.entry.reading.id
+            bottomCollapsed = false // tapping a pin means they want its details
+        })
 
         // Top card
         Surface(
@@ -202,7 +216,7 @@ fun MapScreen(
             color = MaterialTheme.colorScheme.surface,
             shadowElevation = 2.dp
         ) {
-            Column(Modifier.padding(horizontal = 20.dp, vertical = 16.dp)) {
+            Column(Modifier.animateContentSize().padding(start = 20.dp, end = 8.dp, top = 12.dp, bottom = 12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(stringResource(R.string.test_locations), fontSize = 21.sp, fontWeight = FontWeight.Bold)
@@ -215,20 +229,26 @@ fun MapScreen(
                         )
                     }
                     TextLink(stringResource(R.string.list_view), { onListView(!allTests) })
+                    FoldButton(collapsed = topCollapsed) { topCollapsed = !topCollapsed }
                 }
-                Spacer(Modifier.height(12.dp))
-                SegmentedToggle(
-                    listOf(stringResource(R.string.latest_per_plot), stringResource(R.string.all_tests_n, allItems.size)),
-                    if (allTests) 1 else 0, { allTests = it == 1 },
-                    Modifier.fillMaxWidth(), fill = true
-                )
-                Spacer(Modifier.height(12.dp))
-                // Wraps onto a second line when the labels are long (Filipino).
-                @OptIn(ExperimentalLayoutApi::class)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Legend(Linang.colors.good, stringResource(R.string.legend_good))
-                    Legend(Linang.colors.fairAccent, stringResource(R.string.legend_fair))
-                    Legend(Linang.colors.care, Grade.NEEDS_CARE.label)
+                AnimatedVisibility(!topCollapsed) {
+                    Column(Modifier.padding(end = 12.dp)) {
+                        Spacer(Modifier.height(12.dp))
+                        SegmentedToggle(
+                            listOf(stringResource(R.string.latest_per_plot), stringResource(R.string.all_tests_n, allItems.size)),
+                            if (allTests) 1 else 0, { allTests = it == 1 },
+                            Modifier.fillMaxWidth(), fill = true
+                        )
+                        Spacer(Modifier.height(12.dp))
+                        // Wraps onto a second line when the labels are long (Filipino).
+                        @OptIn(ExperimentalLayoutApi::class)
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Legend(Linang.colors.good, stringResource(R.string.legend_good))
+                            Legend(Linang.colors.fairAccent, stringResource(R.string.legend_fair))
+                            Legend(Linang.colors.care, Grade.NEEDS_CARE.label)
+                        }
+                        Spacer(Modifier.height(4.dp))
+                    }
                 }
             }
         }
@@ -277,10 +297,67 @@ fun MapScreen(
                 color = MaterialTheme.colorScheme.surface,
                 shadowElevation = 2.dp
             ) {
-                if (selected == null) EmptyCard(currentLocation != null)
-                else SelectedCard(selected, onViewResults, onTestHere)
+                Column(Modifier.animateContentSize()) {
+                    // Handle at the top: folds the card down to one line, or opens it again.
+                    Box(
+                        Modifier
+                            .fillMaxWidth()
+                            .clickable(onClickLabel = stringResource(if (bottomCollapsed) R.string.cd_show_details else R.string.cd_hide_details)) {
+                                bottomCollapsed = !bottomCollapsed
+                            }
+                            .padding(top = 6.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            if (bottomCollapsed) Icons.Outlined.KeyboardArrowUp else Icons.Outlined.KeyboardArrowDown,
+                            stringResource(if (bottomCollapsed) R.string.cd_show_details else R.string.cd_hide_details),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(26.dp)
+                        )
+                    }
+                    when {
+                        bottomCollapsed && selected != null -> CollapsedCard(selected) { bottomCollapsed = false }
+                        bottomCollapsed -> Spacer(Modifier.height(6.dp))
+                        selected == null -> EmptyCard(currentLocation != null)
+                        else -> SelectedCard(selected, onViewResults, onTestHere)
+                    }
+                }
             }
         }
+    }
+}
+
+/** Chevron that folds the top card away to its title line, or opens it again. */
+@Composable
+private fun FoldButton(collapsed: Boolean, onClick: () -> Unit) {
+    IconButton(onClick, Modifier.size(44.dp)) {
+        Icon(
+            // Up folds the card up out of the way; down brings it back.
+            if (collapsed) Icons.Outlined.KeyboardArrowDown else Icons.Outlined.KeyboardArrowUp,
+            stringResource(if (collapsed) R.string.cd_show_details else R.string.cd_hide_details),
+            tint = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
+/** The bottom card folded to one line: score, plot and grade. Tapping it opens it again. */
+@Composable
+private fun CollapsedCard(item: MapItem, onExpand: () -> Unit) {
+    val eval = item.entry.evaluation
+    Row(
+        Modifier.fillMaxWidth().clickable(onClick = onExpand).padding(start = 16.dp, end = 16.dp, top = 2.dp, bottom = 14.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(Modifier.size(36.dp).clip(CircleShape).background(pinColor(eval.grade)), contentAlignment = Alignment.Center) {
+            Text("${eval.score}", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+        }
+        Spacer(Modifier.width(12.dp))
+        Text(
+            item.entry.title, fontSize = 17.sp, fontWeight = FontWeight.SemiBold,
+            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f)
+        )
+        Spacer(Modifier.width(8.dp))
+        StatusPill(eval.grade.label, gradeTone(eval.grade))
     }
 }
 
