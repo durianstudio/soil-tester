@@ -30,6 +30,7 @@ android {
         targetSdk = 36
         versionCode = 3
         versionName = "1.0.2"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     if (keystorePropertiesFile.exists()) {
@@ -92,6 +93,10 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
     implementation("androidx.navigation:navigation-compose:2.8.5")
     debugImplementation("androidx.compose.ui:ui-tooling")
+
+    // On-device tests (app/src/androidTest)
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
+    androidTestImplementation("androidx.test:runner:1.6.2")
 
     // USB Serial
     implementation("com.github.mik3y:usb-serial-for-android:3.7.3")
